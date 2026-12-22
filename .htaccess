@@ -36,6 +36,8 @@
   RewriteRule ^.+/(web3forms\.js.*)$ web3forms.js [L,NC]
 
   # 5. Core Canonical Route Mappings
+  RewriteRule ^dibrugarh-campus/?$ dibrugarh-campus.html [L,QSA]
+  RewriteRule ^tezpur-campus/?$ tezpur-campus.html [L,QSA]
   RewriteRule ^apsc-coaching/?$ apsc-coaching.html [L,QSA]
   RewriteRule ^apsc-coaching-in-dibrugarh/?$ apsc-coaching-in-dibrugarh.html [L,QSA]
   RewriteRule ^apsc-coaching-in-tezpur/?$ apsc-coaching-in-tezpur.html [L,QSA]

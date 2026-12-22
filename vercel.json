@@ -120,6 +120,22 @@
   ],
   "rewrites": [
     {
+      "source": "/dibrugarh-campus",
+      "destination": "/dibrugarh-campus.html"
+    },
+    {
+      "source": "/dibrugarh-campus/",
+      "destination": "/dibrugarh-campus.html"
+    },
+    {
+      "source": "/tezpur-campus",
+      "destination": "/tezpur-campus.html"
+    },
+    {
+      "source": "/tezpur-campus/",
+      "destination": "/tezpur-campus.html"
+    },
+    {
       "source": "/blog/best-coaching-institute-dibrugarh-tezpur",
       "destination": "/best-coaching-institute-dibrugarh-tezpur.html"
     },
