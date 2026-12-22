@@ -27,6 +27,7 @@
 
   # Assam Police -> /assam-police-coaching
   RewriteRule ^(?:blog/)?best-assam-police-exam-coaching-in-dibrugarh-and-tezpur(?:\.html)?/?$ /assam-police-coaching [R=301,L]
+  RewriteRule ^assam-police-mock-test(?:\.html)?$ /assam-police-mock-test/ [R=301,L]
 
   # Banking Coaching -> Core, Dibrugarh & Tezpur
   RewriteRule ^courses/banking/?$ /banking-coaching [R=301,L]
@@ -88,6 +89,9 @@
   # 5. Clean Blog & Banking Campus Rewrites
   RewriteRule ^banking-coaching-in-dibrugarh/$ banking-coaching-in-dibrugarh.html [L,QSA]
   RewriteRule ^banking-coaching-in-tezpur/$ banking-coaching-in-tezpur.html [L,QSA]
+  RewriteRule ^assam-police-mock-test/$ assam-police-mock-test.html [L,QSA]
+  RewriteRule ^terms-conditions/?$ terms-conditions.html [L,QSA]
+  RewriteRule ^refund-policy/?$ refund-policy.html [L,QSA]
   RewriteRule ^blog/adre-preparation-strategy-2027$ adre-preparation-strategy-2027.html [L,QSA]
   RewriteRule ^blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur$ best-competitive-exam-coaching-in-dibrugarh-and-tezpur.html [L,QSA]
 

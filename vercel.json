@@ -108,11 +108,6 @@
       "statusCode": 301
     },
     {
-      "source": "/assam-police-mock-test.html",
-      "destination": "/assam-police-mock-test",
-      "statusCode": 301
-    },
-    {
       "source": "/apsc-coaching.html",
       "destination": "/apsc-coaching",
       "statusCode": 301
@@ -516,6 +511,16 @@
       "source": "/banking-coaching-in-tezpur",
       "destination": "/banking-coaching-in-tezpur/",
       "statusCode": 301
+    },
+    {
+      "source": "/assam-police-mock-test.html",
+      "destination": "/assam-police-mock-test/",
+      "statusCode": 301
+    },
+    {
+      "source": "/assam-police-mock-test",
+      "destination": "/assam-police-mock-test/",
+      "statusCode": 301
     }
   ],
   "rewrites": [
@@ -534,6 +539,18 @@
     {
       "source": "/banking-coaching-in-tezpur/",
       "destination": "/banking-coaching-in-tezpur.html"
+    },
+    {
+      "source": "/assam-police-mock-test/",
+      "destination": "/assam-police-mock-test.html"
+    },
+    {
+      "source": "/terms-conditions/",
+      "destination": "/terms-conditions.html"
+    },
+    {
+      "source": "/refund-policy/",
+      "destination": "/refund-policy.html"
     }
   ],
   "headers": [
