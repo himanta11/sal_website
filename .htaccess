@@ -85,7 +85,9 @@
   RewriteRule ^.+/(style\.css.*)$ style.css [L,NC]
   RewriteRule ^.+/(web3forms\.js.*)$ web3forms.js [L,NC]
 
-  # 5. Clean Blog Rewrites
+  # 5. Clean Blog & Banking Campus Rewrites
+  RewriteRule ^banking-coaching-in-dibrugarh/$ banking-coaching-in-dibrugarh.html [L,QSA]
+  RewriteRule ^banking-coaching-in-tezpur/$ banking-coaching-in-tezpur.html [L,QSA]
   RewriteRule ^blog/adre-preparation-strategy-2027$ adre-preparation-strategy-2027.html [L,QSA]
   RewriteRule ^blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur$ best-competitive-exam-coaching-in-dibrugarh-and-tezpur.html [L,QSA]
 
