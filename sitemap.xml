@@ -8,46 +8,52 @@
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/courses/</loc>
+    <loc>https://salcoaching.in/courses</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/about/</loc>
+    <loc>https://salcoaching.in/about</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/contact/</loc>
+    <loc>https://salcoaching.in/contact</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/blog/</loc>
+    <loc>https://salcoaching.in/blog</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/gallery/</loc>
+    <loc>https://salcoaching.in/gallery</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/franchise/</loc>
+    <loc>https://salcoaching.in/franchise</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/students-zone/</loc>
+    <loc>https://salcoaching.in/students-zone</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://salcoaching.in/news-events</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
   </url>
 
   <!-- Dedicated Campus SEO Landing Pages -->
@@ -64,37 +70,25 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/coaching-in-dibrugarh/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://salcoaching.in/coaching-in-tezpur/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://salcoaching.in/apsc-coaching-in-dibrugarh/</loc>
+    <loc>https://salcoaching.in/apsc-coaching-in-dibrugarh</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/apsc-coaching-in-tezpur/</loc>
+    <loc>https://salcoaching.in/apsc-coaching-in-tezpur</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/banking-coaching-in-dibrugarh/</loc>
+    <loc>https://salcoaching.in/banking-coaching-in-dibrugarh</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/banking-coaching-in-tezpur/</loc>
+    <loc>https://salcoaching.in/banking-coaching-in-tezpur</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
@@ -102,55 +96,55 @@
 
   <!-- Active Course Pages -->
   <url>
-    <loc>https://salcoaching.in/apsc-coaching/</loc>
+    <loc>https://salcoaching.in/apsc-coaching</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/adre-coaching/</loc>
+    <loc>https://salcoaching.in/adre-coaching</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/assam-police-coaching/</loc>
+    <loc>https://salcoaching.in/assam-police-coaching</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/banking-coaching/</loc>
+    <loc>https://salcoaching.in/banking-coaching</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/ssc-coaching/</loc>
+    <loc>https://salcoaching.in/ssc-coaching</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/rrb-railways-coaching/</loc>
+    <loc>https://salcoaching.in/rrb-railways-coaching</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/tet-coaching/</loc>
+    <loc>https://salcoaching.in/tet-coaching</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/ugc-net-coaching.html</loc>
+    <loc>https://salcoaching.in/ugc-net-coaching</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/computer-courses/</loc>
+    <loc>https://salcoaching.in/computer-courses</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
@@ -158,25 +152,25 @@
 
   <!-- Mock Test Series Pages -->
   <url>
-    <loc>https://salcoaching.in/adre-mock-test-assam.html</loc>
+    <loc>https://salcoaching.in/adre-mock-test-assam</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://salcoaching.in/assam-police-mock-test</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://salcoaching.in/apsc-mock-test</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/apsc-mock-test/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://salcoaching.in/assam-police-mock-test/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://salcoaching.in/dme-mock-test-assam/</loc>
+    <loc>https://salcoaching.in/dme-mock-test-assam</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -184,45 +178,39 @@
 
   <!-- Flagship Blog Guides & Exam Resources -->
   <url>
+    <loc>https://salcoaching.in/blog/adre-preparation-strategy-2027</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://salcoaching.in/blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://salcoaching.in/blog/best-coaching-institute-dibrugarh-tezpur/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://salcoaching.in/how-to-prepare-for-adre-exam-2027/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://salcoaching.in/90-day-master-study-plan-crack-adre-grade-3/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://salcoaching.in/adre-grade-3-question-paper-pdf-download-free-answer-key/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://salcoaching.in/top-100-assam-gk-questions-for-adre-apsc-police-exams/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.88</priority>
-  </url>
-  <url>
-    <loc>https://salcoaching.in/best-mock-test-pyq-app-adre-3-assam-competitive-exams-pyqscore/</loc>
+    <loc>https://salcoaching.in/adre-grade-3-question-paper-pdf-download-free-answer-key</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://salcoaching.in/top-100-assam-gk-questions-for-adre-apsc-police-exams</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://salcoaching.in/best-mock-test-pyq-app-adre-3-assam-competitive-exams-pyqscore</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://salcoaching.in/how-to-prepare-for-banking-ssc-adre-apsc-in-dibrugarh</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>

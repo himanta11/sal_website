@@ -1,407 +1,140 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
-    {
-      "source": "/sitemap_index.xml",
-      "destination": "/sitemap.xml",
-      "permanent": true
-    },
-    {
-      "source": "/best-apsc-coaching-in-dibrugarh",
-      "destination": "/apsc-coaching-in-dibrugarh/",
-      "permanent": true
-    },
-    {
-      "source": "/best-apsc-coaching-in-dibrugarh.html",
-      "destination": "/apsc-coaching-in-dibrugarh/",
-      "permanent": true
-    },
-    {
-      "source": "/best-apsc-coaching-in-dibrugarh-and-tezpur-cce-strategy",
-      "destination": "/apsc-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/best-apsc-coaching-in-dibrugarh-and-tezpur-cce-strategy.html",
-      "destination": "/apsc-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/best-banking-coaching-in-dibrugarh",
-      "destination": "/banking-coaching-in-dibrugarh/",
-      "permanent": true
-    },
-    {
-      "source": "/best-banking-coaching-in-dibrugarh.html",
-      "destination": "/banking-coaching-in-dibrugarh/",
-      "permanent": true
-    },
-    {
-      "source": "/banking-coaching-in-dibrugarh-and-tezpur",
-      "destination": "/banking-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/banking-coaching-in-dibrugarh-and-tezpur.html",
-      "destination": "/banking-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/best-assam-police-exam-coaching-in-dibrugarh-and-tezpur",
-      "destination": "/assam-police-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/best-assam-police-exam-coaching-in-dibrugarh-and-tezpur.html",
-      "destination": "/assam-police-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/best-tet-and-ctet-coaching-in-dibrugarh",
-      "destination": "/tet-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/best-tet-and-ctet-coaching-in-dibrugarh.html",
-      "destination": "/tet-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/best-competitive-exam-coaching-in-dibrugarh-and-tezpur",
-      "destination": "/courses",
-      "permanent": true
-    },
-    {
-      "source": "/best-competitive-exam-coaching-in-dibrugarh-and-tezpur.html",
-      "destination": "/courses",
-      "permanent": true
-    },
-    {
-      "source": "/adre-vs-banking-exam-syllabus-comparison-preparation-strategy",
-      "destination": "/adre-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/adre-vs-banking-exam-syllabus-comparison-preparation-strategy.html",
-      "destination": "/adre-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/why-scholar-academy-of-learning-is-the-top-choice-in-dibrugarh-and-tezpur",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/why-scholar-academy-of-learning-is-the-top-choice-in-dibrugarh-and-tezpur.html",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/apsc-banking",
-      "destination": "/apsc-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/apsc-banking/",
-      "destination": "/apsc-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/new-batches-apsc-banking",
-      "destination": "/apsc-coaching",
-      "permanent": true
-    },
-    {
-      "source": "/new-batches-apsc-banking/",
-      "destination": "/apsc-coaching",
-      "permanent": true
-    }
+    { "source": "/sitemap_index.xml", "destination": "/sitemap.xml", "statusCode": 301 },
+
+    { "source": "/how-to-prepare-for-adre-exam-2027", "destination": "/blog/adre-preparation-strategy-2027", "statusCode": 301 },
+    { "source": "/how-to-prepare-for-adre-exam-2027.html", "destination": "/blog/adre-preparation-strategy-2027", "statusCode": 301 },
+    { "source": "/90-day-master-study-plan-crack-adre-grade-3", "destination": "/blog/adre-preparation-strategy-2027", "statusCode": 301 },
+    { "source": "/90-day-master-study-plan-crack-adre-grade-3.html", "destination": "/blog/adre-preparation-strategy-2027", "statusCode": 301 },
+    { "source": "/adre-preparation-strategy-2027", "destination": "/blog/adre-preparation-strategy-2027", "statusCode": 301 },
+    { "source": "/adre-preparation-strategy-2027.html", "destination": "/blog/adre-preparation-strategy-2027", "statusCode": 301 },
+
+    { "source": "/adre-mock-test-assam.html", "destination": "/adre-mock-test-assam", "statusCode": 301 },
+    { "source": "/blog/adre-mock-test-assam", "destination": "/adre-mock-test-assam", "statusCode": 301 },
+    { "source": "/best-mock-test-pyq-app-adre-3-assam-competitive-exams-pyqscore.html", "destination": "/best-mock-test-pyq-app-adre-3-assam-competitive-exams-pyqscore", "statusCode": 301 },
+
+    { "source": "/adre-coaching.html", "destination": "/adre-coaching", "statusCode": 301 },
+    { "source": "/adre-3-0", "destination": "/adre-coaching", "statusCode": 301 },
+    { "source": "/adre", "destination": "/adre-coaching", "statusCode": 301 },
+    { "source": "/courses/adre", "destination": "/adre-coaching", "statusCode": 301 },
+    { "source": "/adre-3-0-banking", "destination": "/adre-coaching", "statusCode": 301 },
+    { "source": "/adre-vs-banking-exam-syllabus-comparison-preparation-strategy", "destination": "/adre-coaching", "statusCode": 301 },
+    { "source": "/adre-vs-banking-exam-syllabus-comparison-preparation-strategy.html", "destination": "/adre-coaching", "statusCode": 301 },
+
+    { "source": "/assam-police-coaching.html", "destination": "/assam-police-coaching", "statusCode": 301 },
+    { "source": "/blog/best-assam-police-exam-coaching-in-dibrugarh-and-tezpur", "destination": "/assam-police-coaching", "statusCode": 301 },
+    { "source": "/best-assam-police-exam-coaching-in-dibrugarh-and-tezpur", "destination": "/assam-police-coaching", "statusCode": 301 },
+    { "source": "/best-assam-police-exam-coaching-in-dibrugarh-and-tezpur.html", "destination": "/assam-police-coaching", "statusCode": 301 },
+    { "source": "/assam-police-mock-test.html", "destination": "/assam-police-mock-test", "statusCode": 301 },
+
+    { "source": "/banking-coaching.html", "destination": "/banking-coaching", "statusCode": 301 },
+    { "source": "/courses/banking", "destination": "/banking-coaching", "statusCode": 301 },
+    { "source": "/best-banking-coaching", "destination": "/banking-coaching", "statusCode": 301 },
+    { "source": "/crack-banking-exams", "destination": "/banking-coaching", "statusCode": 301 },
+    { "source": "/banking-coaching-in-dibrugarh-and-tezpur", "destination": "/banking-coaching", "statusCode": 301 },
+    { "source": "/banking-coaching-in-dibrugarh-and-tezpur.html", "destination": "/banking-coaching", "statusCode": 301 },
+    { "source": "/banking-coaching-in-dibrugarh.html", "destination": "/banking-coaching-in-dibrugarh", "statusCode": 301 },
+    { "source": "/best-banking-coaching-in-dibrugarh", "destination": "/banking-coaching-in-dibrugarh", "statusCode": 301 },
+    { "source": "/best-banking-coaching-in-dibrugarh.html", "destination": "/banking-coaching-in-dibrugarh", "statusCode": 301 },
+    { "source": "/blog/best-banking-coaching-in-dibrugarh", "destination": "/banking-coaching-in-dibrugarh", "statusCode": 301 },
+    { "source": "/banking-coaching-in-tezpur.html", "destination": "/banking-coaching-in-tezpur", "statusCode": 301 },
+
+    { "source": "/apsc-coaching.html", "destination": "/apsc-coaching", "statusCode": 301 },
+    { "source": "/courses/apsc", "destination": "/apsc-coaching", "statusCode": 301 },
+    { "source": "/apsc", "destination": "/apsc-coaching", "statusCode": 301 },
+    { "source": "/apsc-2", "destination": "/apsc-coaching", "statusCode": 301 },
+    { "source": "/apsc-banking", "destination": "/apsc-coaching", "statusCode": 301 },
+    { "source": "/new-batches-apsc-banking", "destination": "/apsc-coaching", "statusCode": 301 },
+    { "source": "/apsc-coaching-in-dibrugarh.html", "destination": "/apsc-coaching-in-dibrugarh", "statusCode": 301 },
+    { "source": "/blog/best-apsc-coaching-in-dibrugarh", "destination": "/apsc-coaching-in-dibrugarh", "statusCode": 301 },
+    { "source": "/best-apsc-coaching-in-dibrugarh", "destination": "/apsc-coaching-in-dibrugarh", "statusCode": 301 },
+    { "source": "/best-apsc-coaching-in-dibrugarh.html", "destination": "/apsc-coaching-in-dibrugarh", "statusCode": 301 },
+    { "source": "/best-apsc-coaching-in-dibrugarh-and-tezpur-cce-strategy", "destination": "/apsc-coaching-in-dibrugarh", "statusCode": 301 },
+    { "source": "/best-apsc-coaching-in-dibrugarh-and-tezpur-cce-strategy.html", "destination": "/apsc-coaching-in-dibrugarh", "statusCode": 301 },
+    { "source": "/apsc-coaching-in-tezpur.html", "destination": "/apsc-coaching-in-tezpur", "statusCode": 301 },
+    { "source": "/apsc-mock-test.html", "destination": "/apsc-mock-test", "statusCode": 301 },
+    { "source": "/dme-mock-test-assam.html", "destination": "/dme-mock-test-assam", "statusCode": 301 },
+
+    { "source": "/ugc-net-coaching.html", "destination": "/ugc-net-coaching", "statusCode": 301 },
+    { "source": "/courses/ugc-net", "destination": "/ugc-net-coaching", "statusCode": 301 },
+    { "source": "/tet-coaching.html", "destination": "/tet-coaching", "statusCode": 301 },
+    { "source": "/courses/tet", "destination": "/tet-coaching", "statusCode": 301 },
+    { "source": "/courses/tet-ctet", "destination": "/tet-coaching", "statusCode": 301 },
+    { "source": "/best-tet-and-ctet-coaching-in-dibrugarh", "destination": "/tet-coaching", "statusCode": 301 },
+    { "source": "/best-tet-and-ctet-coaching-in-dibrugarh.html", "destination": "/tet-coaching", "statusCode": 301 },
+    { "source": "/ssc-coaching.html", "destination": "/ssc-coaching", "statusCode": 301 },
+    { "source": "/courses/ssc", "destination": "/ssc-coaching", "statusCode": 301 },
+    { "source": "/rrb-railways-coaching.html", "destination": "/rrb-railways-coaching", "statusCode": 301 },
+    { "source": "/courses/rrb", "destination": "/rrb-railways-coaching", "statusCode": 301 },
+    { "source": "/courses/rrb-exam", "destination": "/rrb-railways-coaching", "statusCode": 301 },
+    { "source": "/courses/railways", "destination": "/rrb-railways-coaching", "statusCode": 301 },
+    { "source": "/computer-courses.html", "destination": "/computer-courses", "statusCode": 301 },
+    { "source": "/courses/computer", "destination": "/computer-courses", "statusCode": 301 },
+    { "source": "/courses/pgdca-dca-tally", "destination": "/computer-courses", "statusCode": 301 },
+
+    { "source": "/top-100-assam-gk-questions-for-adre-apsc-police-exams.html", "destination": "/top-100-assam-gk-questions-for-adre-apsc-police-exams", "statusCode": 301 },
+    { "source": "/adre-grade-3-question-paper-pdf-download-free-answer-key.html", "destination": "/adre-grade-3-question-paper-pdf-download-free-answer-key", "statusCode": 301 },
+    { "source": "/about.html", "destination": "/about", "statusCode": 301 },
+    { "source": "/why-scholar-academy-of-learning-is-the-top-choice-in-dibrugarh-and-tezpur", "destination": "/about", "statusCode": 301 },
+    { "source": "/why-scholar-academy-of-learning-is-the-top-choice-in-dibrugarh-and-tezpur.html", "destination": "/about", "statusCode": 301 },
+    { "source": "/contact.html", "destination": "/contact", "statusCode": 301 },
+    { "source": "/contact-us", "destination": "/contact", "statusCode": 301 },
+    { "source": "/courses.html", "destination": "/courses", "statusCode": 301 },
+    { "source": "/courses/other", "destination": "/courses", "statusCode": 301 },
+    { "source": "/tuition-centre", "destination": "/courses", "statusCode": 301 },
+    { "source": "/tuition-centre-2", "destination": "/courses", "statusCode": 301 },
+    { "source": "/neet-crash-course-2026-in-dibrugarh-fast-track-your-medical-dream", "destination": "/courses", "statusCode": 301 },
+    { "source": "/courses/spoken-english-personality-development", "destination": "/courses", "statusCode": 301 },
+    { "source": "/blog.html", "destination": "/blog", "statusCode": 301 },
+    { "source": "/gallery.html", "destination": "/gallery", "statusCode": 301 },
+    { "source": "/franchise.html", "destination": "/franchise", "statusCode": 301 },
+    { "source": "/students-zone.html", "destination": "/students-zone", "statusCode": 301 },
+    { "source": "/students-zone/admission-open", "destination": "/students-zone", "statusCode": 301 },
+    { "source": "/students-zone/results", "destination": "/students-zone", "statusCode": 301 },
+    { "source": "/students-zone/admission", "destination": "/contact", "statusCode": 301 },
+    { "source": "/news-events.html", "destination": "/news-events", "statusCode": 301 },
+    { "source": "/news-events/career-counselling", "destination": "/news-events", "statusCode": 301 },
+    { "source": "/news-events/job-programs", "destination": "/news-events", "statusCode": 301 },
+    { "source": "/achieve-your-dreams-with-assams-best-coaching-scholar-academy-of-learning-dibrugarh-tezpur", "destination": "/", "statusCode": 301 },
+    { "source": "/blog/best-coaching-institute-dibrugarh-tezpur", "destination": "/blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur", "statusCode": 301 },
+    { "source": "/best-coaching-institute-dibrugarh-tezpur", "destination": "/blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur", "statusCode": 301 },
+    { "source": "/best-coaching-institute-dibrugarh-tezpur.html", "destination": "/blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur", "statusCode": 301 },
+    { "source": "/best-competitive-exam-coaching-in-dibrugarh-and-tezpur", "destination": "/blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur", "statusCode": 301 },
+    { "source": "/best-competitive-exam-coaching-in-dibrugarh-and-tezpur.html", "destination": "/blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur", "statusCode": 301 },
+    { "source": "/coaching-in-dibrugarh", "destination": "/dibrugarh-campus", "statusCode": 301 },
+    { "source": "/coaching-in-dibrugarh.html", "destination": "/dibrugarh-campus", "statusCode": 301 },
+    { "source": "/coaching-in-tezpur", "destination": "/tezpur-campus", "statusCode": 301 },
+    { "source": "/coaching-in-tezpur.html", "destination": "/tezpur-campus", "statusCode": 301 }
   ],
   "rewrites": [
-    {
-      "source": "/dibrugarh-campus",
-      "destination": "/dibrugarh-campus.html"
-    },
-    {
-      "source": "/dibrugarh-campus/",
-      "destination": "/dibrugarh-campus.html"
-    },
-    {
-      "source": "/tezpur-campus",
-      "destination": "/tezpur-campus.html"
-    },
-    {
-      "source": "/tezpur-campus/",
-      "destination": "/tezpur-campus.html"
-    },
-    {
-      "source": "/blog/best-coaching-institute-dibrugarh-tezpur",
-      "destination": "/best-coaching-institute-dibrugarh-tezpur.html"
-    },
-    {
-      "source": "/blog/best-coaching-institute-dibrugarh-tezpur/",
-      "destination": "/best-coaching-institute-dibrugarh-tezpur.html"
-    },
-    {
-      "source": "/coaching-in-dibrugarh",
-      "destination": "/coaching-in-dibrugarh.html"
-    },
-    {
-      "source": "/coaching-in-dibrugarh/",
-      "destination": "/coaching-in-dibrugarh.html"
-    },
-    {
-      "source": "/coaching-in-tezpur",
-      "destination": "/coaching-in-tezpur.html"
-    },
-    {
-      "source": "/coaching-in-tezpur/",
-      "destination": "/coaching-in-tezpur.html"
-    },
-    {
-      "source": "/banking-coaching-in-dibrugarh",
-      "destination": "/banking-coaching-in-dibrugarh.html"
-    },
-    {
-      "source": "/banking-coaching-in-dibrugarh/",
-      "destination": "/banking-coaching-in-dibrugarh.html"
-    },
-    {
-      "source": "/banking-coaching-in-tezpur",
-      "destination": "/banking-coaching-in-tezpur.html"
-    },
-    {
-      "source": "/banking-coaching-in-tezpur/",
-      "destination": "/banking-coaching-in-tezpur.html"
-    },
-    {
-      "source": "/assam-police-coaching",
-      "destination": "/assam-police-coaching.html"
-    },
-    {
-      "source": "/assam-police-coaching/",
-      "destination": "/assam-police-coaching.html"
-    },
-    {
-      "source": "/apsc-coaching",
-      "destination": "/apsc-coaching.html"
-    },
-    {
-      "source": "/apsc-coaching/",
-      "destination": "/apsc-coaching.html"
-    },
-    {
-      "source": "/apsc-coaching-in-dibrugarh",
-      "destination": "/apsc-coaching-in-dibrugarh.html"
-    },
-    {
-      "source": "/apsc-coaching-in-dibrugarh/",
-      "destination": "/apsc-coaching-in-dibrugarh.html"
-    },
-    {
-      "source": "/apsc-coaching-in-tezpur",
-      "destination": "/apsc-coaching-in-tezpur.html"
-    },
-    {
-      "source": "/apsc-coaching-in-tezpur/",
-      "destination": "/apsc-coaching-in-tezpur.html"
-    },
-    {
-      "source": "/adre-coaching",
-      "destination": "/adre-coaching.html"
-    },
-    {
-      "source": "/adre-coaching/",
-      "destination": "/adre-coaching.html"
-    },
-    {
-      "source": "/banking-coaching",
-      "destination": "/banking-coaching.html"
-    },
-    {
-      "source": "/banking-coaching/",
-      "destination": "/banking-coaching.html"
-    },
-    {
-      "source": "/ssc-coaching",
-      "destination": "/ssc-coaching.html"
-    },
-    {
-      "source": "/ssc-coaching/",
-      "destination": "/ssc-coaching.html"
-    },
-    {
-      "source": "/rrb-railways-coaching",
-      "destination": "/rrb-railways-coaching.html"
-    },
-    {
-      "source": "/rrb-railways-coaching/",
-      "destination": "/rrb-railways-coaching.html"
-    },
-    {
-      "source": "/tet-coaching",
-      "destination": "/tet-coaching.html"
-    },
-    {
-      "source": "/tet-coaching/",
-      "destination": "/tet-coaching.html"
-    },
-    {
-      "source": "/ugc-net-coaching",
-      "destination": "/ugc-net-coaching.html"
-    },
-    {
-      "source": "/ugc-net-coaching/",
-      "destination": "/ugc-net-coaching.html"
-    },
-    {
-      "source": "/computer-courses",
-      "destination": "/computer-courses.html"
-    },
-    {
-      "source": "/computer-courses/",
-      "destination": "/computer-courses.html"
-    },
-    {
-      "source": "/courses/apsc",
-      "destination": "/apsc-coaching.html"
-    },
-    {
-      "source": "/courses/adre",
-      "destination": "/adre-coaching.html"
-    },
-    {
-      "source": "/courses/ssc",
-      "destination": "/ssc-coaching.html"
-    },
-    {
-      "source": "/courses/banking",
-      "destination": "/banking-coaching.html"
-    },
-    {
-      "source": "/courses/rrb",
-      "destination": "/rrb-railways-coaching.html"
-    },
-    {
-      "source": "/courses/tet",
-      "destination": "/tet-coaching.html"
-    },
-    {
-      "source": "/courses/ugc-net",
-      "destination": "/ugc-net-coaching.html"
-    },
-    {
-      "source": "/courses/computer",
-      "destination": "/computer-courses.html"
-    },
-    {
-      "source": "/courses",
-      "destination": "/courses.html"
-    },
-    {
-      "source": "/courses/",
-      "destination": "/courses.html"
-    },
-    {
-      "source": "/about",
-      "destination": "/about.html"
-    },
-    {
-      "source": "/about/",
-      "destination": "/about.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact.html"
-    },
-    {
-      "source": "/contact/",
-      "destination": "/contact.html"
-    },
-    {
-      "source": "/blog",
-      "destination": "/blog.html"
-    },
-    {
-      "source": "/blog/",
-      "destination": "/blog.html"
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/:slug.html"
-    },
-    {
-      "source": "/blog/:slug/",
-      "destination": "/:slug.html"
-    },
-    {
-      "source": "/apsc-mock-test",
-      "destination": "/apsc-mock-test.html"
-    },
-    {
-      "source": "/apsc-mock-test/",
-      "destination": "/apsc-mock-test.html"
-    },
-    {
-      "source": "/assam-police-mock-test",
-      "destination": "/assam-police-mock-test.html"
-    },
-    {
-      "source": "/assam-police-mock-test/",
-      "destination": "/assam-police-mock-test.html"
-    },
-    {
-      "source": "/dme-mock-test-assam",
-      "destination": "/dme-mock-test-assam.html"
-    },
-    {
-      "source": "/dme-mock-test-assam/",
-      "destination": "/dme-mock-test-assam.html"
-    }
+    { "source": "/blog/adre-preparation-strategy-2027", "destination": "/adre-preparation-strategy-2027.html" },
+    { "source": "/blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur", "destination": "/best-competitive-exam-coaching-in-dibrugarh-and-tezpur.html" }
   ],
   "headers": [
     {
       "source": "/sitemap.xml",
       "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/xml; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        }
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     },
     {
       "source": "/robots.txt",
       "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600, s-maxage=86400"
-        }
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
       ]
     },
     {
       "source": "/llms.txt",
       "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600, s-maxage=86400"
-        }
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
       ]
     }
   ]

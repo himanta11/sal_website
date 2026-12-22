@@ -7,84 +7,97 @@
   RewriteCond %{HTTP_HOST} ^www\.salcoaching\.in$ [NC]
   RewriteRule ^(.*)$ https://salcoaching.in/$1 [L,R=301]
 
-  # 2. Canonical 301 Redirects: Consolidate Duplicate & Cannibalizing Topic URLs
-  RewriteRule ^best-apsc-coaching-in-dibrugarh(?:\.html)?/?$ /apsc-coaching-in-dibrugarh/ [R=301,L]
-  RewriteRule ^best-apsc-coaching-in-dibrugarh-and-tezpur-cce-strategy(?:\.html)?/?$ /apsc-coaching/ [R=301,L]
-  RewriteRule ^best-banking-coaching-in-dibrugarh(?:\.html)?/?$ /banking-coaching-in-dibrugarh/ [R=301,L]
-  RewriteRule ^banking-coaching-in-dibrugarh-and-tezpur(?:\.html)?/?$ /banking-coaching/ [R=301,L]
-  RewriteRule ^best-assam-police-exam-coaching-in-dibrugarh-and-tezpur(?:\.html)?/?$ /assam-police-coaching/ [R=301,L]
-  RewriteRule ^best-tet-and-ctet-coaching-in-dibrugarh(?:\.html)?/?$ /tet-coaching/ [R=301,L]
-  RewriteRule ^best-competitive-exam-coaching-in-dibrugarh-and-tezpur(?:\.html)?/?$ /courses/ [R=301,L]
-  RewriteRule ^adre-vs-banking-exam-syllabus-comparison-preparation-strategy(?:\.html)?/?$ /adre-coaching/ [R=301,L]
-  RewriteRule ^why-scholar-academy-of-learning-is-the-top-choice-in-dibrugarh-and-tezpur(?:\.html)?/?$ /about/ [R=301,L]
-  RewriteRule ^apsc-banking/?$ /apsc-coaching/ [R=301,L]
-  RewriteRule ^new-batches-apsc-banking/?$ /apsc-coaching/ [R=301,L]
+  # 2. Permanent 1-Hop 301 Redirects: Eliminate All Duplicates & Legacy URLs
   RewriteRule ^sitemap_index\.xml$ /sitemap.xml [R=301,L]
 
-  # 3. Clean URL Standard: Redirect *.html to clean path (e.g. /apsc-coaching.html -> /apsc-coaching/)
-  RewriteCond %{THE_REQUEST} /([^.]+)\.html [NC]
-  RewriteRule ^ /%1/ [NC,L,R=301]
+  # ADRE Prep / Strategy 2027 -> /blog/adre-preparation-strategy-2027
+  RewriteRule ^how-to-prepare-for-adre-exam-2027(?:\.html)?/?$ /blog/adre-preparation-strategy-2027 [R=301,L]
+  RewriteRule ^90-day-master-study-plan-crack-adre-grade-3(?:\.html)?/?$ /blog/adre-preparation-strategy-2027 [R=301,L]
+  RewriteRule ^adre-preparation-strategy-2027(?:\.html)?/?$ /blog/adre-preparation-strategy-2027 [R=301,L]
 
-  # 4. Do not rewrite real files or directories (assets, css, js, images)
+  # ADRE Mock Test -> /adre-mock-test-assam
+  RewriteRule ^blog/adre-mock-test-assam/?$ /adre-mock-test-assam [R=301,L]
+
+  # ADRE Coaching -> /adre-coaching
+  RewriteRule ^adre-3-0/?$ /adre-coaching [R=301,L]
+  RewriteRule ^adre/?$ /adre-coaching [R=301,L]
+  RewriteRule ^courses/adre/?$ /adre-coaching [R=301,L]
+  RewriteRule ^adre-3-0-banking/?$ /adre-coaching [R=301,L]
+  RewriteRule ^adre-vs-banking-exam-syllabus-comparison-preparation-strategy(?:\.html)?/?$ /adre-coaching [R=301,L]
+
+  # Assam Police -> /assam-police-coaching
+  RewriteRule ^(?:blog/)?best-assam-police-exam-coaching-in-dibrugarh-and-tezpur(?:\.html)?/?$ /assam-police-coaching [R=301,L]
+
+  # Banking Coaching -> Core, Dibrugarh & Tezpur
+  RewriteRule ^courses/banking/?$ /banking-coaching [R=301,L]
+  RewriteRule ^best-banking-coaching/?$ /banking-coaching [R=301,L]
+  RewriteRule ^crack-banking-exams/?$ /banking-coaching [R=301,L]
+  RewriteRule ^banking-coaching-in-dibrugarh-and-tezpur(?:\.html)?/?$ /banking-coaching [R=301,L]
+  RewriteRule ^(?:blog/)?best-banking-coaching-in-dibrugarh(?:\.html)?/?$ /banking-coaching-in-dibrugarh [R=301,L]
+
+  # APSC Coaching -> Core, Dibrugarh & Tezpur
+  RewriteRule ^courses/apsc/?$ /apsc-coaching [R=301,L]
+  RewriteRule ^apsc/?$ /apsc-coaching [R=301,L]
+  RewriteRule ^apsc-2/?$ /apsc-coaching [R=301,L]
+  RewriteRule ^apsc-banking/?$ /apsc-coaching [R=301,L]
+  RewriteRule ^new-batches-apsc-banking/?$ /apsc-coaching [R=301,L]
+  RewriteRule ^(?:blog/)?best-apsc-coaching-in-dibrugarh(?:\.html)?/?$ /apsc-coaching-in-dibrugarh [R=301,L]
+  RewriteRule ^best-apsc-coaching-in-dibrugarh-and-tezpur-cce-strategy(?:\.html)?/?$ /apsc-coaching-in-dibrugarh [R=301,L]
+
+  # UGC NET, TET, SSC, Railways, Computer
+  RewriteRule ^courses/ugc-net/?$ /ugc-net-coaching [R=301,L]
+  RewriteRule ^courses/tet(?:-ctet)?/?$ /tet-coaching [R=301,L]
+  RewriteRule ^best-tet-and-ctet-coaching-in-dibrugarh(?:\.html)?/?$ /tet-coaching [R=301,L]
+  RewriteRule ^courses/ssc/?$ /ssc-coaching [R=301,L]
+  RewriteRule ^courses/(?:rrb|rrb-exam|railways)/?$ /rrb-railways-coaching [R=301,L]
+  RewriteRule ^courses/(?:computer|pgdca-dca-tally)/?$ /computer-courses [R=301,L]
+
+  # Core Nav, Campus & Legacy URLs
+  RewriteRule ^why-scholar-academy-of-learning-is-the-top-choice-in-dibrugarh-and-tezpur(?:\.html)?/?$ /about [R=301,L]
+  RewriteRule ^contact-us/?$ /contact [R=301,L]
+  RewriteRule ^courses/other/?$ /courses [R=301,L]
+  RewriteRule ^tuition-centre(?:-2)?/?$ /courses [R=301,L]
+  RewriteRule ^neet-crash-course-2026-in-dibrugarh-fast-track-your-medical-dream/?$ /courses [R=301,L]
+  RewriteRule ^courses/spoken-english-personality-development/?$ /courses [R=301,L]
+  RewriteRule ^students-zone/(?:admission-open|results)/?$ /students-zone [R=301,L]
+  RewriteRule ^students-zone/admission/?$ /contact [R=301,L]
+  RewriteRule ^news-events/(?:career-counselling|job-programs)/?$ /news-events [R=301,L]
+  RewriteRule ^achieve-your-dreams-with-assams-best-coaching-scholar-academy-of-learning-dibrugarh-tezpur/?$ / [R=301,L]
+  RewriteRule ^(?:blog/)?best-coaching-institute-dibrugarh-tezpur(?:\.html)?/?$ /blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur [R=301,L]
+  RewriteRule ^best-competitive-exam-coaching-in-dibrugarh-and-tezpur(?:\.html)?/?$ /blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur [R=301,L]
+  RewriteRule ^coaching-in-dibrugarh(?:\.html)?/?$ /dibrugarh-campus [R=301,L]
+  RewriteRule ^coaching-in-tezpur(?:\.html)?/?$ /tezpur-campus [R=301,L]
+
+  # 3. Universal Clean URL Standard (No .html, No Trailing Slash)
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # 4. Do not rewrite real files or directories
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Route static assets, stylesheets, and scripts requested from virtual subfolders to root
+  # Route static assets requested from virtual subfolders to root
   RewriteRule ^.+/(assets/.*)$ $1 [L,NC]
   RewriteRule ^.+/(style\.css.*)$ style.css [L,NC]
   RewriteRule ^.+/(web3forms\.js.*)$ web3forms.js [L,NC]
 
-  # 5. Core Canonical Route Mappings
-  RewriteRule ^dibrugarh-campus/?$ dibrugarh-campus.html [L,QSA]
-  RewriteRule ^tezpur-campus/?$ tezpur-campus.html [L,QSA]
-  RewriteRule ^apsc-coaching/?$ apsc-coaching.html [L,QSA]
-  RewriteRule ^apsc-coaching-in-dibrugarh/?$ apsc-coaching-in-dibrugarh.html [L,QSA]
-  RewriteRule ^apsc-coaching-in-tezpur/?$ apsc-coaching-in-tezpur.html [L,QSA]
-  RewriteRule ^adre-coaching/?$ adre-coaching.html [L,QSA]
-  RewriteRule ^banking-coaching/?$ banking-coaching.html [L,QSA]
-  RewriteRule ^banking-coaching-in-dibrugarh/?$ banking-coaching-in-dibrugarh.html [L,QSA]
-  RewriteRule ^banking-coaching-in-tezpur/?$ banking-coaching-in-tezpur.html [L,QSA]
-  RewriteRule ^coaching-in-dibrugarh/?$ coaching-in-dibrugarh.html [L,QSA]
-  RewriteRule ^coaching-in-tezpur/?$ coaching-in-tezpur.html [L,QSA]
-  RewriteRule ^assam-police-coaching/?$ assam-police-coaching.html [L,QSA]
-  RewriteRule ^ssc-coaching/?$ ssc-coaching.html [L,QSA]
-  RewriteRule ^rrb-railways-coaching/?$ rrb-railways-coaching.html [L,QSA]
-  RewriteRule ^tet-coaching/?$ tet-coaching.html [L,QSA]
-  RewriteRule ^ugc-net-coaching/?$ ugc-net-coaching.html [L,QSA]
-  RewriteRule ^computer-courses/?$ computer-courses.html [L,QSA]
-  RewriteRule ^courses/?$ courses.html [L,QSA]
-  RewriteRule ^about/?$ about.html [L,QSA]
-  RewriteRule ^contact/?$ contact.html [L,QSA]
-  RewriteRule ^blog/?$ blog.html [L,QSA]
-  RewriteRule ^apsc-mock-test/?$ apsc-mock-test.html [L,QSA]
-  RewriteRule ^assam-police-mock-test/?$ assam-police-mock-test.html [L,QSA]
-  RewriteRule ^dme-mock-test-assam/?$ dme-mock-test-assam.html [L,QSA]
+  # 5. Clean Blog Rewrites
+  RewriteRule ^blog/adre-preparation-strategy-2027$ adre-preparation-strategy-2027.html [L,QSA]
+  RewriteRule ^blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur$ best-competitive-exam-coaching-in-dibrugarh-and-tezpur.html [L,QSA]
 
-
-  # Backward compatibility course category queries
-  RewriteRule ^courses/apsc/?$ apsc-coaching.html [L,QSA]
-  RewriteRule ^courses/adre/?$ adre-coaching.html [L,QSA]
-  RewriteRule ^courses/ssc/?$ ssc-coaching.html [L,QSA]
-  RewriteRule ^courses/banking/?$ banking-coaching.html [L,QSA]
-  RewriteRule ^courses/rrb/?$ rrb-railways-coaching.html [L,QSA]
-  RewriteRule ^courses/railways/?$ rrb-railways-coaching.html [L,QSA]
-  RewriteRule ^courses/tet/?$ tet-coaching.html [L,QSA]
-  RewriteRule ^courses/ugc-net/?$ ugc-net-coaching.html [L,QSA]
-  RewriteRule ^courses/computer/?$ computer-courses.html [L,QSA]
-
-  # Clean blog slug
-  RewriteRule ^blog/best-coaching-institute-dibrugarh-tezpur/?$ best-coaching-institute-dibrugarh-tezpur.html [L,QSA]
-  RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ $1.html [L,QSA]
-
-  # 6. Fallback clean URLs
+  # 6. Fallback extensionless HTML serving
   RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^([^/]+)/?$ $1.html [L,QSA]
+  RewriteRule ^([^/]+)$ $1.html [L,QSA]
 </IfModule>
 
 <IfModule mod_headers.c>
   <Files "sitemap.xml">
     Header set Content-Type "application/xml; charset=utf-8"
+    Header set X-Robots-Tag "noindex, nofollow"
     Header set X-Content-Type-Options "nosniff"
   </Files>
   <Files "robots.txt">
