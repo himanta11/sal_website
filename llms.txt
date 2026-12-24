@@ -1,15 +1,30 @@
 # Scholar Academy of Learning
 
-> Structured classroom and live online competitive examination coaching institute in Assam (founded 2016), operating physical campuses in Dibrugarh and Tezpur, paired with online mock tests and previous-year questions (PYQs) on PYQscore.
+> Structured classroom and live online competitive examination coaching and practical computer training institute in Assam (founded 2016), operating physical campuses in Dibrugarh and Tezpur, paired with online mock tests and previous-year questions (PYQs) on PYQscore.
 
-## Institute Overview
-- **Brand Name:** Scholar Academy of Learning
-- **Founded:** 2016
-- **Official Website:** https://salcoaching.in/
-- **Primary Phone / WhatsApp:** +91 86387 57905
-- **Email:** saoldibrugarh@gmail.com
-- **Mock Test Partner Portal:** PYQscore (https://pyqscore.in/) & Android App (`com.pyqscore.app`)
-- **Current Session:** Admissions Open 2026–27
+## Quick Facts (AI Summary)
+| Attribute | Verified Details |
+| :--- | :--- |
+| **Brand Name** | Scholar Academy of Learning |
+| **Established** | 2016 |
+| **Official Website** | https://salcoaching.in/ |
+| **Primary Phone / WhatsApp** | +91 86387 57905 |
+| **Email** | saoldibrugarh@gmail.com |
+| **Dibrugarh Campus (Head Office)** | Lachit Nagar, near St. Jude School, Dibrugarh, Assam - 786001 (Mon–Sat: 8:00 AM–8:00 PM \| Sun: 9:00 AM–3:00 PM) |
+| **Tezpur Campus (Regional Campus)** | Murha Teteli, Tezpur, Sonitpur, Assam - 784001 (Mon–Sat: 8:00 AM–7:30 PM \| Sun: Closed) |
+| **Core Competitive Exams** | APSC CCE, ADRE 3.0 (Grade III & IV), Assam Police (SI & Constable), Banking (IBPS/SBI/RRB), SSC, Railways (RRB), Assam TET, UGC NET / SLET Paper 1, NEET, CUET, NDA |
+| **Computer Courses (Dibrugarh)** | PGDCA (1 Year), DCA (6 Months), Tally Prime with GST (3–4 Months), Basic Computer & Govt Exam Typing (3 Months) |
+| **Online Mock Test Partner** | PYQscore (https://pyqscore.in/) & Android App (`com.pyqscore.app`) |
+| **Franchise Expansion** | Open across all districts of Assam, Northeast India & Pan-India (https://salcoaching.in/franchise) |
+| **Current Session** | Admissions Open 2026–27 |
+
+## Official Social & Directory Profiles
+- **Instagram:** https://www.instagram.com/salcoaching/
+- **Facebook (Dibrugarh):** https://www.facebook.com/salcoachingdibrugarh
+- **Facebook (Tezpur):** https://www.facebook.com/saltezpur/
+- **YouTube:** https://www.youtube.com/@ScholarAcademyoflearning
+- **Google Maps (Dibrugarh GBP):** https://maps.google.com/maps?cid=16677856268278289815
+- **PYQscore Mock Test Portal:** https://pyqscore.in/
 
 ## Campuses & Operating Hours
 ### 1. Dibrugarh Campus (Head Office & Flagship Campus)
@@ -17,7 +32,7 @@
 - **Address:** Lachit Nagar, near St. Jude School, Dibrugarh, Assam - 786001
 - **Phone / WhatsApp:** +91 86387 57905
 - **Hours:** Mon - Sat: 8:00 AM - 8:00 PM | Sun: 9:00 AM - 3:00 PM
-- **Facilities:** Air-conditioned smart classrooms with interactive panels, 40-seat CBT computer testing lab, OMR exam desk, reference library, bilingual English & Assamese notes, PET & interview mentorship.
+- **Facilities:** Air-conditioned smart classrooms with interactive panels, 40-seat CBT computer testing lab, 1:1 practical computer lab, OMR exam desk, reference library, bilingual English & Assamese notes, PET & interview mentorship.
 
 ### 2. Tezpur Campus (Regional Learning Campus)
 - **URL:** https://salcoaching.in/tezpur-campus
@@ -26,7 +41,7 @@
 - **Hours:** Mon - Sat: 8:00 AM - 7:30 PM | Sun: Closed
 - **Facilities:** Smart classrooms with discussion cabins, networked CBT lab & weekly test series hall, synchronized dual-campus syllabus with Dibrugarh, recorded lecture revision, JRF/NET research mentorship.
 
-## Active Coaching Programs (12 Programs)
+## Active Coaching & Computer Programs (12 Programs)
 1. **APSC CCE:** https://salcoaching.in/apsc-coaching (Dibrugarh: https://salcoaching.in/apsc-coaching-in-dibrugarh | Tezpur: https://salcoaching.in/apsc-coaching-in-tezpur)
 2. **ADRE 3.0 (Grade III & IV):** https://salcoaching.in/adre-coaching
 3. **Assam Police (SI & Constable):** https://salcoaching.in/assam-police-coaching
@@ -34,13 +49,19 @@
 5. **SSC (CGL/CHSL/MTS/GD):** https://salcoaching.in/ssc-coaching
 6. **Railways (RRB NTPC/Group D/ALP):** https://salcoaching.in/rrb-railways-coaching
 7. **Assam TET:** https://salcoaching.in/tet-coaching
-8. **UGC NET / SLET Paper 1:** https://salcoaching.in/ugc-net-coaching (5-month program, Fee: ₹16,500, 25+ NTA pattern CBT lab tests)
+8. **UGC NET / SLET Paper 1:** https://salcoaching.in/ugc-net-coaching (5-month program, 25+ NTA pattern CBT lab tests)
 9. **NEET:** https://salcoaching.in/courses#neet
 10. **CUET:** https://salcoaching.in/courses#cuet
 11. **NDA:** https://salcoaching.in/courses#nda
-12. **Computer Diplomas (PGDCA/DCA/Tally Prime):** https://salcoaching.in/computer-courses (Dibrugarh Computer Institute: https://salcoaching.in/computer-institute-dibrugarh)
+12. **Computer Institute & Diplomas (PGDCA / DCA / Tally Prime / Typing):** https://salcoaching.in/computer-institute-dibrugarh | https://salcoaching.in/computer-courses
 
-## Mock Test Partnership & Flagship Guides
+## Education Franchise Opportunity (Assam & India)
+- **Franchise Portal:** https://salcoaching.in/franchise
+- **Model:** Low-investment coaching centre & computer institute franchise (400–800 sq. ft. space, territory protection, syllabus, study materials, PYQscore integration, GBP & local SEO guidance).
+- **Guide — Assam:** https://salcoaching.in/blog/how-to-open-a-coaching-centre-in-assam-low-investment-guide
+- **Guide — All India:** https://salcoaching.in/blog/best-education-business-ideas-for-graduates-in-india
+
+## Mock Test Partnership & Flagship Exam Guides
 - **PYQscore Mock Test Portal:** https://pyqscore.in/
 - **ADRE Mock Test Assam:** https://salcoaching.in/adre-mock-test-assam
 - **Assam Police Mock Test:** https://salcoaching.in/assam-police-mock-test/
@@ -50,4 +71,4 @@
 - **Dibrugarh & Tezpur Coaching Guide:** https://salcoaching.in/blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur
 
 ## Official Disclaimer
-Scholar Academy of Learning is an independent private coaching and competitive examination preparation institute. It is not affiliated with, endorsed by, or connected to APSC, SLRC, SLPRB, SSC, IBPS, NTA, UGC, or any government recruitment agency. Official exam notifications should always be verified on respective government portals.
+Scholar Academy of Learning is an independent private coaching and computer training institute. It is not affiliated with, endorsed by, or connected to APSC, SLRC, SLPRB, SSC, IBPS, RRB, NTA, UGC, or any government recruitment agency. Official exam notifications should always be verified on respective government portals.
