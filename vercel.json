@@ -521,6 +521,11 @@
       "source": "/assam-police-mock-test",
       "destination": "/assam-police-mock-test/",
       "statusCode": 301
+    },
+    {
+      "source": "/computer-institute-dibrugarh.html",
+      "destination": "/computer-institute-dibrugarh",
+      "statusCode": 301
     }
   ],
   "rewrites": [
