@@ -159,6 +159,7 @@ async function handleFranchiseSubmit(e) {
   const phone = (document.getElementById("fPhone")?.value || "").trim();
   const email = (document.getElementById("fEmail")?.value || "").trim();
   const city = (document.getElementById("fCity")?.value || "").trim();
+  const background = document.getElementById("fBackground")?.value || "Not specified";
   const space = document.getElementById("fSpace")?.value || "Not specified";
   const investment = document.getElementById("fInvestment")?.value || "Not specified";
 
@@ -167,10 +168,11 @@ async function handleFranchiseSubmit(e) {
     form_type: "Franchise Detailed Application",
     applicant_name: name,
     contact_number: phone,
-    email_address: email,
-    proposed_city: city,
-    commercial_space: space,
-    investment_budget: investment
+    proposed_city_state: city,
+    current_background: background,
+    space_available: space,
+    investment_readiness: investment,
+    ...(email ? { email_address: email } : {})
   };
 
   const result = await sendToWeb3Forms(formData, submitBtn, "Submitting Application...");
