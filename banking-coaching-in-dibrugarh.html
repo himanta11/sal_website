@@ -204,17 +204,19 @@
     .bank-info-box { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 2rem; }
     .bank-map-box { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; overflow: hidden; min-height: 350px; }
     .bank-map-box iframe { width: 100%; height: 100%; min-height: 350px; border: 0; display: block; }
-    .bank-photos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-    .bank-photo-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
-    .bank-photo-card img { width: 100%; height: auto; display: block; }
-    .bank-photo-card figcaption { padding: 0.85rem 1.1rem; font-size: 0.86rem; color: #475569; font-weight: 600; }
+    .bank-photos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; align-items: stretch; }
+    .bank-photo-card { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .bank-photo-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1); }
+    .bank-photo-card img { width: 100%; height: 280px; object-fit: cover; object-position: center; display: block; }
+    .bank-photo-card figcaption { padding: 0.95rem 1.2rem; font-size: 0.88rem; color: #334155; font-weight: 600; background: #f8fafc; border-top: 1px solid #e2e8f0; flex: 1; display: flex; align-items: center; }
     .bank-faq-list { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.75rem; }
     .bank-faq-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem 1.45rem; }
     .bank-faq-item summary { font-weight: 700; font-size: 1.02rem; color: #0b2545; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
     .bank-faq-item summary h3 { font-size: 1.02rem; font-weight: 700; color: #0b2545; margin: 0; }
     .bank-faq-item p { margin: 0.75rem 0 0; color: #475569; font-size: 0.95rem; line-height: 1.65; }
     @media (max-width: 900px) {
-      .bank-hero-grid, .bank-loc-grid { grid-template-columns: 1fr; }
+      .bank-hero-grid, .bank-loc-grid, .bank-photos-grid { grid-template-columns: 1fr; }
+      .bank-photo-card img { height: 230px; }
     }
   </style>
 </head>
@@ -1144,12 +1146,12 @@
       <!-- Classroom & CBT Practice Visuals -->
       <div class="bank-photos-grid">
         <figure class="bank-photo-card" style="margin: 0;">
-          <img src="assets/banking-classroom-students-study.jpg" alt="40-seat CBT computer testing lab for IBPS SBI RRB mock tests in Dibrugarh" width="600" height="360" loading="lazy">
+          <img src="assets/banking-classroom-students-study.jpg" alt="Banking classroom and mock test session at Scholar Academy of Learning Lachit Nagar Dibrugarh" width="600" height="280" style="object-position: center 75%;" loading="lazy">
           <figcaption>Focused Banking classroom &amp; timed mock test sessions at Lachit Nagar, Dibrugarh</figcaption>
         </figure>
         <figure class="bank-photo-card" style="margin: 0;">
-          <img src="assets/pyqscore-mock-test-app-banner.jpg" alt="PYQscore online mock tests and previous year question papers for Banking exams" width="600" height="360" loading="lazy">
-          <figcaption>Integrated digital practice &amp; accuracy analytics via <a href="https://pyqscore.in/" target="_blank" rel="noopener" style="color: #003882; text-decoration: underline;">PYQscore</a></figcaption>
+          <img src="assets/computer-institute-dibrugarh-lab.jpg" alt="40-seat CBT computer testing lab for IBPS SBI RRB mock tests in Dibrugarh" width="600" height="280" loading="lazy">
+          <figcaption>On-campus CBT computer lab &amp; digital mock test practice via&nbsp;<a href="https://pyqscore.in" target="_blank" rel="noopener" style="color: #003882; text-decoration: underline;">PYQscore</a></figcaption>
         </figure>
       </div>
     </div>
