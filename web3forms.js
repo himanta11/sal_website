@@ -565,7 +565,13 @@ async function handleEnquirySubmit(e) {
 
     setModalFeedback(
       "success",
-      `<i class="fa-solid fa-circle-check"></i> Thank you, <strong>${name}</strong>! Your admission enquiry for <strong>${course} (${campus})</strong> has been submitted. Our counselor will contact you on <strong>${phone}</strong>.`
+      `<i class="fa-solid fa-circle-check"></i> Thank you, <strong>${name}</strong>! Your admission enquiry for <strong>${course} (${campus})</strong> has been submitted. Our counselor will contact you on <strong>${phone}</strong>.
+      <div class="pyq-thankyou-cta">
+        <span>While our counsellor contacts you, start practicing free mock tests on the <strong>PYQscore App</strong>:</span>
+        <a href="https://play.google.com/store/apps/details?id=com.pyqscore.app" target="_blank" rel="noopener" class="pyq-thankyou-btn">
+          <i class="fa-brands fa-google-play"></i> Download PYQscore App (Free on Google Play)
+        </a>
+      </div>`
     );
     triggerToast(`Enquiry submitted for ${course} (${campus}). Our counselor will call ${phone}.`);
   } else {
@@ -745,10 +751,154 @@ function toggleCoursesAccordion(e) {
 }
 window.toggleCoursesAccordion = toggleCoursesAccordion;
 
+/**
+ * 7. Sitewide PYQscore Cross-Promotion System
+ *    - Slim dismissible top announcement bar
+ *    - "Free Mock Tests" nav highlight
+ *    - Mobile sticky bottom PYQscore App bar (persists dismiss)
+ *    - Reusable contextual <PyqScoreBanner /> on exam & blog pages
+ */
+const PYQSCORE_APP_URL = "https://play.google.com/store/apps/details?id=com.pyqscore.app";
+const PYQSCORE_WEB_URL = "https://pyqscore.in";
+
+function getContextualExamLabel() {
+  const path = (window.location.pathname || "/").toLowerCase();
+  if (path.includes("adre")) return "ADRE 3.0";
+  if (path.includes("apsc")) return "APSC CCE";
+  if (path.includes("assam-police")) return "Assam Police";
+  if (path.includes("banking")) return "Banking (IBPS, SBI & RRB)";
+  if (path.includes("ssc")) return "SSC Exams";
+  if (path.includes("rrb") || path.includes("railways")) return "RRB Railways";
+  if (path.includes("tet")) return "Assam TET";
+  if (path.includes("ugc-net")) return "UGC NET / SLET";
+  if (path.includes("blog") || path.includes("top-100-assam-gk")) return "Assam & Central Govt Exams";
+  return "";
+}
+
+function initPyqScoreCrossPromo() {
+  const path = (window.location.pathname || "/").toLowerCase();
+
+  // A. Top Announcement Bar (Site-wide)
+  const annBar = document.getElementById("announcementBar");
+  if (annBar) {
+    try {
+      if (sessionStorage.getItem("sal_ann_dismissed") === "1") {
+        annBar.classList.add("dismissed");
+      }
+    } catch (e) {}
+
+    const annContent = annBar.querySelector(".announcement-content");
+    if (annContent && !annContent.querySelector(".pyq-ann-cta")) {
+      annContent.innerHTML = `
+        <span class="announcement-badge">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i> PYQscore
+        </span>
+        <span class="announcement-text">
+          Free ADRE 3.0, APSC &amp; Assam Police Mock Tests + Previous Year Papers &rarr;
+          <a href="${PYQSCORE_APP_URL}" target="_blank" rel="noopener" class="pyq-ann-cta">
+            <i class="fa-brands fa-google-play" aria-hidden="true"></i> Try PYQscore App
+          </a>
+          <a href="${PYQSCORE_WEB_URL}" target="_blank" rel="noopener" class="pyq-ann-web">
+            Practice on Web
+          </a>
+        </span>
+      `;
+    }
+
+    const closeBtn = annBar.querySelector(".announcement-close-btn");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        annBar.classList.add("dismissed");
+        try { sessionStorage.setItem("sal_ann_dismissed", "1"); } catch (e) {}
+      });
+    }
+  }
+
+  // B. Main Navigation Menu: Upgrade Mocktest link to "Free Mock Tests"
+  document.querySelectorAll('a.nav-link[href*="pyqscore.in"]').forEach((link) => {
+    link.href = PYQSCORE_WEB_URL;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.classList.add("nav-link-pyq-pill");
+    const txt = link.querySelector(".nav-item-text");
+    if (txt) txt.textContent = "Free Mock Tests";
+  });
+
+  // C. Mobile Sticky Bottom App Bar (<768px only)
+  let barDismissed = false;
+  try {
+    barDismissed = localStorage.getItem("sal_pyq_bar_dismissed") === "1" || sessionStorage.getItem("sal_pyq_bar_dismissed") === "1";
+  } catch (e) {}
+
+  if (!barDismissed && !document.getElementById("pyqMobileAppBar")) {
+    const mobileBar = document.createElement("div");
+    mobileBar.id = "pyqMobileAppBar";
+    mobileBar.className = "pyq-mobile-app-bar";
+    mobileBar.setAttribute("role", "region");
+    mobileBar.setAttribute("aria-label", "PYQscore Android App Download");
+    mobileBar.innerHTML = `
+      <div class="pyq-mobile-bar-info">
+        <i class="fa-brands fa-google-play" aria-hidden="true"></i>
+        <span>PYQscore App &mdash; Free Mock Tests &amp; PYQs</span>
+      </div>
+      <div class="pyq-mobile-bar-actions">
+        <a href="${PYQSCORE_APP_URL}" target="_blank" rel="noopener" class="pyq-mobile-install-btn">Install Free</a>
+        <button type="button" class="pyq-mobile-close-btn" id="pyqMobileCloseBtn" aria-label="Close PYQscore app banner">&times;</button>
+      </div>
+    `;
+    document.body.appendChild(mobileBar);
+    document.body.classList.add("has-pyq-mobile-bar");
+
+    const closeMobileBtn = document.getElementById("pyqMobileCloseBtn");
+    if (closeMobileBtn) {
+      closeMobileBtn.addEventListener("click", () => {
+        mobileBar.classList.add("hidden");
+        document.body.classList.remove("has-pyq-mobile-bar");
+        try {
+          localStorage.setItem("sal_pyq_bar_dismissed", "1");
+          sessionStorage.setItem("sal_pyq_bar_dismissed", "1");
+        } catch (e) {}
+      });
+    }
+  }
+
+  // D. Reusable Contextual <PyqScoreBanner /> on Exam Course Pages & Blog Posts
+  const isHome = path === "/" || path === "/index.html";
+  const isFranchise = path.includes("franchise") || path.includes("how-to-open-a-coaching") || path.includes("best-education-business");
+  const examLabel = getContextualExamLabel();
+
+  if (!isHome && !isFranchise && examLabel && !document.querySelector(".pyq-contextual-banner")) {
+    const footer = document.querySelector("footer.site-footer");
+    if (footer && footer.parentNode) {
+      const banner = document.createElement("section");
+      banner.className = "pyq-contextual-banner";
+      banner.setAttribute("aria-label", "PYQscore Free Mock Tests");
+      banner.innerHTML = `
+        <div class="pyq-contextual-card">
+          <div class="pyq-contextual-text">
+            <h3><i class="fa-solid fa-bolt" style="color: #003882;" aria-hidden="true"></i> Preparing for ${examLabel}?</h3>
+            <p>Solve free Previous Year Papers and timed mock tests on <strong>PYQscore Web or App</strong> — including <a href="${PYQSCORE_WEB_URL}" target="_blank" rel="noopener" style="color: #003882; font-weight: 700; text-decoration: underline;">ADRE Mock Test</a>, <a href="${PYQSCORE_WEB_URL}" target="_blank" rel="noopener" style="color: #003882; font-weight: 700; text-decoration: underline;">Assam Police PYQs</a>, and more.</p>
+          </div>
+          <div class="pyq-contextual-actions">
+            <a href="${PYQSCORE_WEB_URL}" target="_blank" rel="noopener" class="btn btn-blue btn-sm" style="text-decoration: none;">
+              <i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Take Free Mock Test
+            </a>
+            <a href="${PYQSCORE_APP_URL}" target="_blank" rel="noopener" class="btn btn-outline-video btn-sm" style="color: #0b2545; border-color: #0b2545; background: #facc15; font-weight: 800; text-decoration: none;">
+              <i class="fa-brands fa-google-play" aria-hidden="true"></i> Get Android App
+            </a>
+          </div>
+        </div>
+      `;
+      footer.parentNode.insertBefore(banner, footer);
+    }
+  }
+}
+
 // Initialize shared UI once DOM is ready
 function bootSalSharedUi() {
   initGlobalWhatsAppButton();
   initGlobalEnquiryModal();
+  initPyqScoreCrossPromo();
 
   // Auto-close mobile drawer when a mobile sub-link is clicked
   document.querySelectorAll(".mobile-sub-link").forEach(link => {
