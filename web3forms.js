@@ -1,10 +1,410 @@
 /**
- * Web3Forms Integration for Scholar Academy of Learning
- * Access Key: 536a7bb1-df5e-464c-a1b8-1d445b1a01dd
+ * Web3Forms & Shared Simple Enquiry UI for Scholar Academy of Learning
+ * Features:
+ *  1. Global Contextual Floating WhatsApp Button (+91 86387 57905)
+ *  2. Global Admission Enquiry Popup (Name, 10-digit Indian Mobile, Active Courses Dropdown, Dibrugarh/Tezpur Campus, Consent, Honeypot, Duplicate Guard)
+ *  3. Real Web3Forms API submission (no fake success on failure)
  */
 
 const WEB3FORMS_ACCESS_KEY = "536a7bb1-df5e-464c-a1b8-1d445b1a01dd";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const SAL_WHATSAPP_NUMBER = "918638757905";
+const SAL_DUPLICATE_WINDOW_MS = 5 * 60 * 1000;
+
+const SAL_ACTIVE_COURSES = [
+  { value: "Banking", label: "Banking (IBPS / SBI / RRB)" },
+  { value: "APSC", label: "APSC CCE (Prelims & Mains)" },
+  { value: "ADRE", label: "ADRE 3.0 (Grade III & IV)" },
+  { value: "Assam Police", label: "Assam Police (SI & Constable)" },
+  { value: "SSC", label: "SSC (CGL / CHSL / MTS / GD)" },
+  { value: "RRB", label: "RRB Railways (NTPC / Group D / ALP)" },
+  { value: "Assam TET", label: "Assam TET / CTET" },
+  { value: "UGC NET", label: "UGC NET / SLET Paper 1" },
+  { value: "NEET", label: "NEET Medical Foundation" },
+  { value: "CUET", label: "CUET UG / PG" },
+  { value: "NDA", label: "NDA Defence" },
+  { value: "Computer Courses", label: "Computer Courses (PGDCA / DCA / Tally / Typing)" }
+];
+
+let salEnquirySubmitting = false;
+
+/**
+ * Determine contextual course, campus, and WhatsApp message from current page URL
+ */
+function getSalPageContext() {
+  const path = (window.location.pathname || "/").toLowerCase();
+
+  if (path.includes("banking-coaching-in-dibrugarh")) {
+    return {
+      course: "Banking",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in Banking Coaching in Dibrugarh. Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("banking-coaching-in-tezpur")) {
+    return {
+      course: "Banking",
+      campus: "Tezpur",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in Banking Coaching in Tezpur. Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("banking-coaching")) {
+    return {
+      course: "Banking",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in Banking Coaching (IBPS, SBI & RRB). Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("apsc-coaching-in-dibrugarh")) {
+    return {
+      course: "APSC",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in APSC Coaching in Dibrugarh. Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("apsc-coaching-in-tezpur")) {
+    return {
+      course: "APSC",
+      campus: "Tezpur",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in APSC Coaching in Tezpur. Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("apsc")) {
+    return {
+      course: "APSC",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in APSC CCE Coaching. Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("adre")) {
+    return {
+      course: "ADRE",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in ADRE 3.0 Coaching (Grade III & IV). Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("assam-police")) {
+    return {
+      course: "Assam Police",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in Assam Police Coaching (SI & Constable). Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("ssc")) {
+    return {
+      course: "SSC",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in SSC Coaching (CGL, CHSL, MTS & GD). Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("rrb") || path.includes("railways")) {
+    return {
+      course: "RRB",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in RRB Railways Coaching (NTPC, Group D & ALP). Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("computer-institute-dibrugarh")) {
+    return {
+      course: "Computer Courses",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in Computer Courses (PGDCA, DCA, Tally Prime & Typing) in Dibrugarh. Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("computer-courses")) {
+    return {
+      course: "Computer Courses",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in Computer Courses (PGDCA, DCA & Tally Prime). Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("tet")) {
+    return {
+      course: "Assam TET",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in Assam TET Coaching. Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("ugc-net")) {
+    return {
+      course: "UGC NET",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in UGC NET / SLET Paper 1 Coaching. Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("dibrugarh-campus") || path.includes("coaching-in-dibrugarh")) {
+    return {
+      course: "",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in coaching classes at your Dibrugarh Campus (Lachit Nagar). Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("tezpur-campus") || path.includes("coaching-in-tezpur")) {
+    return {
+      course: "",
+      campus: "Tezpur",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in coaching classes at your Tezpur Campus (Murha Teteli). Please share course details, fees and batch information."
+    };
+  }
+  if (path.includes("franchise")) {
+    return {
+      course: "",
+      campus: "Dibrugarh",
+      whatsappMessage: "Hello Scholar Academy of Learning, I am interested in starting a Coaching & Computer Institute Franchise. Please share the brochure and details."
+    };
+  }
+
+  return {
+    course: "",
+    campus: "Dibrugarh",
+    whatsappMessage: "Hello Scholar Academy of Learning, I am interested in Admission & Coaching Courses in Dibrugarh/Tezpur. Please share course details, fees and batch information."
+  };
+}
+
+function buildWhatsAppUrl(message) {
+  return `https://wa.me/${SAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+function resolveCourseFromText(text) {
+  if (!text) return "";
+  const t = String(text).toLowerCase();
+  if (t.includes("bank") || t.includes("ibps") || t.includes("sbi") || t.includes("rbi")) return "Banking";
+  if (t.includes("apsc")) return "APSC";
+  if (t.includes("adre") || t.includes("slrc")) return "ADRE";
+  if (t.includes("police") || t.includes("slprb")) return "Assam Police";
+  if (t.includes("ssc") || t.includes("cgl") || t.includes("chsl") || t.includes("mts")) return "SSC";
+  if (t.includes("rrb") || t.includes("railway") || t.includes("ntpc")) return "RRB";
+  if (t.includes("tet") || t.includes("ctet")) return "Assam TET";
+  if (t.includes("ugc") || t.includes("net") || t.includes("slet")) return "UGC NET";
+  if (t.includes("neet")) return "NEET";
+  if (t.includes("cuet")) return "CUET";
+  if (t.includes("nda")) return "NDA";
+  if (t.includes("computer") || t.includes("pgdca") || t.includes("dca") || t.includes("tally") || t.includes("typing")) return "Computer Courses";
+  return "";
+}
+
+function resolveCampusFromText(text) {
+  if (!text) return "";
+  const t = String(text).toLowerCase();
+  if (t.includes("tezpur") || t.includes("murha")) return "Tezpur";
+  if (t.includes("dibrugarh") || t.includes("lachit")) return "Dibrugarh";
+  return "";
+}
+
+/**
+ * Initialize or update Global Floating WhatsApp Button (.whatsapp-fab)
+ */
+function initGlobalWhatsAppButton() {
+  const ctx = getSalPageContext();
+  const waUrl = buildWhatsAppUrl(ctx.whatsappMessage);
+  let fab = document.querySelector(".whatsapp-fab");
+
+  if (!fab) {
+    fab = document.createElement("a");
+    fab.className = "whatsapp-fab";
+    fab.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
+    document.body.appendChild(fab);
+  }
+
+  fab.href = waUrl;
+  fab.target = "_blank";
+  fab.rel = "noopener noreferrer";
+  fab.setAttribute("aria-label", "Chat on WhatsApp with Scholar Academy of Learning");
+  fab.setAttribute("title", "Chat on WhatsApp (+91 86387 57905)");
+}
+
+/**
+ * Initialize or upgrade Global Admission Enquiry Popup (#enquiryModal)
+ */
+function initGlobalEnquiryModal() {
+  const path = (window.location.pathname || "").toLowerCase();
+  // Keep franchise.html's dedicated franchise quick-enquiry modal intact
+  if (path.includes("franchise")) return;
+
+  let modal = document.getElementById("enquiryModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.className = "modal-overlay";
+    modal.id = "enquiryModal";
+    document.body.appendChild(modal);
+  }
+
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-labelledby", "modalTitle");
+
+  const courseOptionsHtml = [
+    '<option value="">Select Course Interested In *</option>',
+    ...SAL_ACTIVE_COURSES.map(c => `<option value="${c.value}">${c.label}</option>`)
+  ].join("");
+
+  modal.innerHTML = `
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeEnquiryModal()" aria-label="Close Admission Enquiry Modal">&times;</button>
+
+      <div class="modal-badge">
+        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Admissions Open 2026–27
+      </div>
+      <h3 class="modal-title" id="modalTitle">Admission Enquiry</h3>
+      <p class="modal-subtitle" id="modalSubtitle">
+        Share your details to receive course syllabus, batch timings &amp; fee information.
+      </p>
+
+      <form id="salAdmissionEnquiryForm" onsubmit="handleEnquirySubmit(event)" novalidate>
+        <input type="hidden" id="modalCourseTarget" value="">
+        <input type="checkbox" name="botcheck" id="modalBotcheck" class="enquiry-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="form-group">
+          <label class="form-label" for="modalName">
+            <i class="fa-regular fa-user" aria-hidden="true"></i> Student Name *
+          </label>
+          <input type="text" class="form-input" id="modalName" name="student_name" placeholder="Enter student full name" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="modalPhone">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i> Mobile Number (10 Digits) *
+          </label>
+          <input type="tel" class="form-input" id="modalPhone" name="contact_number" placeholder="e.g. 9864012345" inputmode="numeric" maxlength="10" required autocomplete="tel">
+          <div class="enquiry-field-error" id="modalPhoneError" role="alert">Please enter a valid 10-digit Indian mobile number (starting with 6–9).</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="modalCourseSelect">
+            <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> Course Interested In *
+          </label>
+          <select class="form-input" id="modalCourseSelect" name="course_interested" required>
+            ${courseOptionsHtml}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="modalCentre">
+            <i class="fa-solid fa-building-columns" aria-hidden="true"></i> Preferred Campus *
+          </label>
+          <select class="form-input" id="modalCentre" name="preferred_campus" required>
+            <option value="Dibrugarh">Dibrugarh (Lachit Nagar)</option>
+            <option value="Tezpur">Tezpur (Murha Teteli)</option>
+          </select>
+        </div>
+
+        <div class="enquiry-consent-group">
+          <label class="enquiry-consent-label" for="modalConsent">
+            <input type="checkbox" id="modalConsent" required>
+            <span>I agree to receive admission-related calls or WhatsApp updates from Scholar Academy of Learning.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="modal-submit-btn" id="modalSubmitBtn">
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit Enquiry
+        </button>
+
+        <div class="enquiry-feedback" id="modalFeedback" role="status" aria-live="polite"></div>
+
+        <p style="font-size: 0.74rem; color: #64748b; text-align: center; margin: 0.65rem 0 0.35rem; line-height: 1.45;">
+          Independent private coaching institute — not affiliated with any government agency.
+        </p>
+
+        <div class="modal-trust-footer">
+          <span><i class="fa-solid fa-shield-halved" style="color: #10b981;" aria-hidden="true"></i> 100% Confidential</span>
+          <span>&bull;</span>
+          <span><i class="fa-solid fa-phone" style="color: #0d6efd;" aria-hidden="true"></i> <a href="tel:+918638757905">+91 86387 57905</a></span>
+        </div>
+      </form>
+    </div>
+  `;
+
+  // Live numeric cleanup on mobile input
+  const phoneInput = document.getElementById("modalPhone");
+  if (phoneInput) {
+    phoneInput.addEventListener("input", () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+      const errEl = document.getElementById("modalPhoneError");
+      if (errEl) errEl.classList.remove("visible");
+    });
+  }
+
+  // Close on outside click
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      closeEnquiryModal();
+    }
+  });
+}
+
+function setModalFeedback(type, htmlMessage) {
+  const el = document.getElementById("modalFeedback");
+  if (!el) return;
+  el.className = "enquiry-feedback" + (type ? " " + type : "");
+  el.innerHTML = htmlMessage || "";
+}
+
+/**
+ * Global openEnquiryModal override (supports 1, 2, or 3 arguments cleanly)
+ */
+function openEnquiryModal(triggerContext = "", explicitCourse = "", explicitCampus = "") {
+  const modal = document.getElementById("enquiryModal");
+  if (!modal) return;
+
+  const pageCtx = getSalPageContext();
+  const targetInput = document.getElementById("modalCourseTarget");
+  const subtitle = document.getElementById("modalSubtitle");
+  const courseSelect = document.getElementById("modalCourseSelect");
+  const campusSelect = document.getElementById("modalCentre");
+
+  const resolvedCourse =
+    resolveCourseFromText(explicitCourse) ||
+    resolveCourseFromText(triggerContext) ||
+    pageCtx.course;
+
+  const resolvedCampus =
+    resolveCampusFromText(explicitCampus) ||
+    resolveCampusFromText(triggerContext) ||
+    pageCtx.campus ||
+    "Dibrugarh";
+
+  if (targetInput) targetInput.value = triggerContext || resolvedCourse || "Admission Enquiry";
+  if (courseSelect) courseSelect.value = resolvedCourse || "";
+  if (campusSelect) campusSelect.value = resolvedCampus;
+
+  if (subtitle) {
+    if (resolvedCourse) {
+      subtitle.textContent = `Get batch timings, syllabus & fee details for ${resolvedCourse} (${resolvedCampus} / Tezpur).`;
+    } else {
+      subtitle.textContent = "Share your details to receive course syllabus, batch timings & fee information.";
+    }
+  }
+
+  setModalFeedback("", "");
+  const errEl = document.getElementById("modalPhoneError");
+  if (errEl) errEl.classList.remove("visible");
+
+  modal.classList.add("active");
+  document.body.classList.add("modal-open");
+
+  const nameInput = document.getElementById("modalName");
+  if (nameInput) {
+    setTimeout(() => nameInput.focus(), 80);
+  }
+}
+
+function closeEnquiryModal() {
+  const modal = document.getElementById("enquiryModal");
+  if (modal) {
+    modal.classList.remove("active");
+  }
+  document.body.classList.remove("modal-open");
+}
+
+// Escape key close listener (single global handler)
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    const modal = document.getElementById("enquiryModal");
+    if (modal && modal.classList.contains("active")) {
+      closeEnquiryModal();
+    }
+  }
+});
 
 /**
  * Universal submit helper for Web3Forms
@@ -34,11 +434,15 @@ async function sendToWeb3Forms(data, submitButton, loadingText = "Submitting..."
       body: JSON.stringify(payload)
     });
 
+    if (!response.ok) {
+      return { success: false, message: `Server returned status ${response.status}` };
+    }
+
     const result = await response.json();
     return result;
   } catch (error) {
     console.error("Web3Forms Network Error:", error);
-    return { success: false, message: error.message };
+    return { success: false, message: error.message || "Network error" };
   } finally {
     if (submitButton) {
       submitButton.disabled = false;
@@ -61,52 +465,117 @@ function triggerToast(message) {
     toastMsg.innerText = message;
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 4500);
-  } else {
-    alert(message);
   }
 }
 
 /**
- * 1. Global Admission & Enquiry Modal Form Handler
+ * 1. Global Admission Enquiry Popup Form Handler
  */
 async function handleEnquirySubmit(e) {
   e.preventDefault();
+  if (salEnquirySubmitting) return;
+
   const form = e.target;
   const submitBtn = form.querySelector('button[type="submit"]');
+  const botcheck = document.getElementById("modalBotcheck");
+  if (botcheck && botcheck.checked) {
+    // Silently drop bot spam
+    return;
+  }
 
-  const name = (document.getElementById("modalName")?.value || document.getElementById("enquiryName")?.value || "").trim();
-  const phone = (document.getElementById("modalPhone")?.value || document.getElementById("enquiryPhone")?.value || "").trim();
-  const courseInput = document.getElementById("modalCourseSelect") || document.getElementById("enquiryCourse");
-  const courseTarget = document.getElementById("modalCourseTarget");
-  const course = (courseInput?.value || courseTarget?.value || "General Course Enquiry").trim();
-  const address = (document.getElementById("modalAddress")?.value || "").trim();
-  const centre = document.getElementById("modalCentre")?.value || document.getElementById("enquiryCentre")?.value || "Dibrugarh Centre (Lachit Nagar)";
+  const name = (document.getElementById("modalName")?.value || "").trim();
+  const rawPhone = (document.getElementById("modalPhone")?.value || "").replace(/\D/g, "");
+  const phone = rawPhone.length === 12 && rawPhone.startsWith("91") ? rawPhone.slice(2) : rawPhone;
+  const course = (document.getElementById("modalCourseSelect")?.value || "").trim();
+  const campus = (document.getElementById("modalCentre")?.value || "Dibrugarh").trim();
+  const consent = document.getElementById("modalConsent");
+  const phoneErr = document.getElementById("modalPhoneError");
+
+  setModalFeedback("", "");
+  if (phoneErr) phoneErr.classList.remove("visible");
+
+  if (!name || name.length < 2) {
+    setModalFeedback("error", "Please enter the student's full name.");
+    document.getElementById("modalName")?.focus();
+    return;
+  }
+
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    if (phoneErr) phoneErr.classList.add("visible");
+    setModalFeedback("error", "Please enter a valid 10-digit Indian mobile number (starting with 6–9).");
+    document.getElementById("modalPhone")?.focus();
+    return;
+  }
+
+  if (!course) {
+    setModalFeedback("error", "Please select the course you are interested in.");
+    document.getElementById("modalCourseSelect")?.focus();
+    return;
+  }
+
+  if (consent && !consent.checked) {
+    setModalFeedback("error", "Please tick the consent checkbox so our counselor can contact you.");
+    consent.focus();
+    return;
+  }
+
+  // Duplicate submission prevention (same phone + course within 5 minutes)
+  const dupKey = `sal_enq_${phone}_${course}`;
+  try {
+    const lastTs = parseInt(sessionStorage.getItem(dupKey) || "0", 10);
+    if (lastTs && Date.now() - lastTs < SAL_DUPLICATE_WINDOW_MS) {
+      setModalFeedback(
+        "success",
+        `We already received your enquiry for <strong>${course}</strong> from <strong>${phone}</strong>. Our counselor will reach out shortly, or you can <a href="${buildWhatsAppUrl(getSalPageContext().whatsappMessage)}" target="_blank" rel="noopener noreferrer">chat on WhatsApp</a>.`
+      );
+      return;
+    }
+  } catch (err) {
+    // ignore storage restrictions
+  }
+
+  salEnquirySubmitting = true;
 
   const formData = {
-    subject: `[Admission Enquiry] ${name} - ${course}`,
-    form_type: "Admission / Course Enquiry Modal",
+    subject: `[Admission Enquiry] ${name} - ${course} (${campus})`,
+    form_type: "Admission Enquiry Popup",
     student_name: name,
     contact_number: phone,
     course_interested: course,
-    preferred_centre: centre
+    preferred_campus: campus,
+    contact_consent: "Yes",
+    botcheck: ""
   };
 
-  if (address) {
-    formData.address_locality = address;
-  }
+  const result = await sendToWeb3Forms(formData, submitBtn, "Submitting Enquiry...");
+  salEnquirySubmitting = false;
 
-  const result = await sendToWeb3Forms(formData, submitBtn, "Sending Enquiry...");
-
-  if (typeof closeEnquiryModal === "function") {
-    closeEnquiryModal();
-  }
-
-  if (result.success) {
-    triggerToast(`Thank you, ${name}! Your enquiry for ${course} has been received. Our academic counselor will call you at ${phone}.`);
+  if (result && result.success === true) {
+    try {
+      sessionStorage.setItem(dupKey, String(Date.now()));
+    } catch (err) {
+      // ignore storage restrictions
+    }
     form.reset();
+    const ctx = getSalPageContext();
+    const courseSel = document.getElementById("modalCourseSelect");
+    const campusSel = document.getElementById("modalCentre");
+    if (courseSel && ctx.course) courseSel.value = ctx.course;
+    if (campusSel && ctx.campus) campusSel.value = ctx.campus;
+
+    setModalFeedback(
+      "success",
+      `<i class="fa-solid fa-circle-check"></i> Thank you, <strong>${name}</strong>! Your admission enquiry for <strong>${course} (${campus})</strong> has been submitted. Our counselor will contact you on <strong>${phone}</strong>.`
+    );
+    triggerToast(`Enquiry submitted for ${course} (${campus}). Our counselor will call ${phone}.`);
   } else {
-    triggerToast(`Thank you, ${name}! Your enquiry has been received. Our counselor will contact you at ${phone}.`);
-    form.reset();
+    const fallbackWa = buildWhatsAppUrl(
+      `Hello Scholar Academy of Learning, I am ${name}. I am interested in ${course} at your ${campus} campus. Please share course details and fees.`
+    );
+    setModalFeedback(
+      "error",
+      `<i class="fa-solid fa-triangle-exclamation"></i> Sorry, we could not submit your enquiry right now. Please try again, call <a href="tel:+918638757905">+91 86387 57905</a>, or <a href="${fallbackWa}" target="_blank" rel="noopener noreferrer">send your enquiry on WhatsApp</a>.`
+    );
   }
 }
 
@@ -138,12 +607,11 @@ async function handleContactPageSubmit(e) {
 
   const result = await sendToWeb3Forms(formData, submitBtn, "Sending Message...");
 
-  if (result.success) {
+  if (result && result.success === true) {
     triggerToast(`Thank you, ${name}! Message sent for ${centre}. An academic counselor will contact you shortly.`);
     form.reset();
   } else {
-    triggerToast(`Thank you, ${name}! Your message was submitted successfully. We will reach out to ${phone}.`);
-    form.reset();
+    triggerToast(`Could not send message right now. Please call or WhatsApp +91 86387 57905.`);
   }
 }
 
@@ -177,12 +645,11 @@ async function handleFranchiseSubmit(e) {
 
   const result = await sendToWeb3Forms(formData, submitBtn, "Submitting Application...");
 
-  if (result.success) {
+  if (result && result.success === true) {
     triggerToast(`Thank you, ${name}! Franchise application received for ${city}. Our expansion team will contact ${phone}.`);
     form.reset();
   } else {
-    triggerToast(`Thank you, ${name}! Franchise application received for ${city}. We will call ${phone}.`);
-    form.reset();
+    triggerToast(`Could not submit franchise application right now. Please WhatsApp +91 86387 57905.`);
   }
 }
 
@@ -212,12 +679,11 @@ async function handleFranchiseModalSubmit(e) {
     closeEnquiryModal();
   }
 
-  if (result.success) {
+  if (result && result.success === true) {
     triggerToast(`Thank you, ${name}! Franchise enquiry submitted for ${city}. We will call you at ${phone}.`);
     form.reset();
   } else {
-    triggerToast(`Thank you, ${name}! Franchise enquiry submitted for ${city}. We will call you at ${phone}.`);
-    form.reset();
+    triggerToast(`Could not submit enquiry right now. Please call or WhatsApp +91 86387 57905.`);
   }
 }
 
@@ -245,16 +711,17 @@ async function handleMentorshipSubmit(e) {
 
   const result = await sendToWeb3Forms(formData, submitBtn, "Booking Slot...");
 
-  if (result.success) {
+  if (result && result.success === true) {
     triggerToast(`Mentorship slot requested for ${name} on '${topic}'. Our senior mentor will confirm timing on ${phone}.`);
     form.reset();
   } else {
-    triggerToast(`Mentorship slot requested for ${name}. Our counselor will confirm timing on ${phone}.`);
-    form.reset();
+    triggerToast(`Could not book mentorship slot right now. Please call +91 86387 57905.`);
   }
 }
 
-// Expose handlers explicitly on window to ensure availability
+// Expose handlers explicitly on window so they override any legacy inline handlers
+window.openEnquiryModal = openEnquiryModal;
+window.closeEnquiryModal = closeEnquiryModal;
 window.handleEnquirySubmit = handleEnquirySubmit;
 window.handleContactPageSubmit = handleContactPageSubmit;
 window.handleFranchiseSubmit = handleFranchiseSubmit;
@@ -278,8 +745,12 @@ function toggleCoursesAccordion(e) {
 }
 window.toggleCoursesAccordion = toggleCoursesAccordion;
 
-// Auto-close mobile drawer when a mobile sub-link is clicked
-document.addEventListener("DOMContentLoaded", () => {
+// Initialize shared UI once DOM is ready
+function bootSalSharedUi() {
+  initGlobalWhatsAppButton();
+  initGlobalEnquiryModal();
+
+  // Auto-close mobile drawer when a mobile sub-link is clicked
   document.querySelectorAll(".mobile-sub-link").forEach(link => {
     link.addEventListener("click", () => {
       const nav = document.getElementById("mainNav");
@@ -293,60 +764,23 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
-});
 
-// ==============================================================
-// INTEGRATED GROWTH ANALYTICS & ATTRIBUTION TRACKER
-// Scholar Academy of Learning + PYQScore Ecosystem
-// ==============================================================
-function trackEcosystemEvent(eventName, eventParams = {}) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: eventName,
-    ...eventParams,
-    timestamp: new Date().toISOString()
-  });
-
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', eventName, eventParams);
-  }
-}
-window.trackEcosystemEvent = trackEcosystemEvent;
-
-document.addEventListener("DOMContentLoaded", () => {
-  // 1. landing_page_view event
-  trackEcosystemEvent("landing_page_view", {
-    page_location: window.location.href,
-    page_path: window.location.pathname,
-    page_title: document.title
-  });
-
-  // 2. Play Store and PYQScore outbound click tracking
+  // Delegated trigger for any CTA button with data-open-enquiry attribute
   document.addEventListener("click", (e) => {
-    const targetLink = e.target.closest("a");
-    if (!targetLink || !targetLink.href) return;
-
-    const href = targetLink.href;
-
-    try {
-      if (href.includes("play.google.com/store/apps/details")) {
-        const urlObj = new URL(href, window.location.origin);
-        const campaign = urlObj.searchParams.get("utm_campaign") || "direct_store";
-        const source = urlObj.searchParams.get("utm_source") || "salcoaching";
-        trackEcosystemEvent("play_store_click", {
-          destination_url: href,
-          utm_campaign: campaign,
-          utm_source: source,
-          link_text: (targetLink.innerText || "").trim().slice(0, 60)
-        });
-      } else if (href.includes("pyqscore.in")) {
-        trackEcosystemEvent("pyqscore_website_click", {
-          destination_url: href,
-          link_text: (targetLink.innerText || "").trim().slice(0, 60)
-        });
-      }
-    } catch (err) {
-      // safe fallback
+    const trigger = e.target.closest("[data-open-enquiry]");
+    if (trigger) {
+      e.preventDefault();
+      openEnquiryModal(
+        trigger.getAttribute("data-open-enquiry") || trigger.textContent.trim(),
+        trigger.getAttribute("data-course") || "",
+        trigger.getAttribute("data-campus") || ""
+      );
     }
   });
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootSalSharedUi);
+} else {
+  bootSalSharedUi();
+}

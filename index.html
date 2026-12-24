@@ -2289,22 +2289,7 @@
       e.target.reset();
     }
 
-    // Auto popup enquiry form when the site is opened
-    function initAutoSitePopup() {
-      setTimeout(() => {
-        const enquiryModal = document.getElementById('enquiryModal');
-        const videoModal = document.getElementById('videoModal');
-        if (enquiryModal && !enquiryModal.classList.contains('active') && (!videoModal || !videoModal.classList.contains('active'))) {
-          openEnquiryModal('Admissions Open 2026–27');
-        }
-      }, 1000);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initAutoSitePopup);
-    } else {
-      initAutoSitePopup();
-    }
+    // Auto-popup disabled on page load for non-intrusive UX.
 
     function showToast(message) {
       const toast = document.getElementById('toastPopup');
