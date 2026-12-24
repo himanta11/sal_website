@@ -536,9 +536,23 @@
       "source": "/how-to-open-a-coaching-centre-in-assam-low-investment-guide.html",
       "destination": "/blog/how-to-open-a-coaching-centre-in-assam-low-investment-guide",
       "statusCode": 301
+    },
+    {
+      "source": "/best-education-business-ideas-for-graduates-in-india",
+      "destination": "/blog/best-education-business-ideas-for-graduates-in-india",
+      "statusCode": 301
+    },
+    {
+      "source": "/best-education-business-ideas-for-graduates-in-india.html",
+      "destination": "/blog/best-education-business-ideas-for-graduates-in-india",
+      "statusCode": 301
     }
   ],
   "rewrites": [
+    {
+      "source": "/blog/best-education-business-ideas-for-graduates-in-india",
+      "destination": "/best-education-business-ideas-for-graduates-in-india.html"
+    },
     {
       "source": "/blog/how-to-open-a-coaching-centre-in-assam-low-investment-guide",
       "destination": "/how-to-open-a-coaching-centre-in-assam-low-investment-guide.html"
