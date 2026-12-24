@@ -224,7 +224,7 @@
   
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <link rel="stylesheet" href="/style.css?v=3.0">
+  <link rel="stylesheet" href="/style.css?v=3.1">
 
 
   
@@ -1366,37 +1366,64 @@
   </section>
 
   <!-- DEDICATED PYQSCORE PROMO SECTION -->
-  <section class="pyq-promo-section" id="pyqscore-promo">
+  <section class="pyq-promo-section" id="pyqscore-promo" style="background: linear-gradient(135deg, #091e3e 0%, #003882 58%, #1d4ed8 100%); color: #ffffff; padding: 3.75rem 0;">
+    <style>
+      #pyqscore-promo .pyq-promo-shell { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px; padding: 2.5rem; box-shadow: 0 20px 45px rgba(9, 30, 62, 0.28); }
+      #pyqscore-promo .pyq-promo-top { text-align: center; max-width: 780px; margin: 0 auto 2rem; }
+      #pyqscore-promo .pyq-promo-pill { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(250, 204, 21, 0.18); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.42); padding: 0.38rem 0.95rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.02em; margin-bottom: 0.95rem; }
+      #pyqscore-promo h2 { font-size: clamp(1.65rem, 3.2vw, 2.3rem); font-weight: 800; color: #ffffff; margin: 0 0 0.75rem; line-height: 1.22; }
+      #pyqscore-promo .pyq-promo-lead { color: #e2e8f0; font-size: 1rem; line-height: 1.65; margin: 0; }
+      #pyqscore-promo .pyq-cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+      #pyqscore-promo .pyq-card-item { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 16px; padding: 1.35rem 1.4rem; backdrop-filter: blur(6px); }
+      #pyqscore-promo .pyq-card-icon { width: 42px; height: 42px; border-radius: 11px; background: rgba(250, 204, 21, 0.18); color: #facc15; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; margin-bottom: 0.85rem; }
+      #pyqscore-promo .pyq-card-item h3 { font-size: 1.05rem; font-weight: 800; color: #ffffff; margin: 0 0 0.45rem; line-height: 1.35; }
+      #pyqscore-promo .pyq-card-item p { font-size: 0.9rem; color: #e2e8f0; line-height: 1.6; margin: 0; }
+      #pyqscore-promo .pyq-card-item a { color: #fde047; font-weight: 700; text-decoration: underline; }
+      #pyqscore-promo .pyq-cta-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+      #pyqscore-promo .pyq-btn-play { display: inline-flex; align-items: center; gap: 0.55rem; background: #facc15; color: #0b2545; font-weight: 800; font-size: 0.96rem; padding: 0.92rem 1.65rem; border-radius: 999px; text-decoration: none; box-shadow: 0 8px 20px rgba(250, 204, 21, 0.3); transition: transform 0.2s ease, background-color 0.2s ease; }
+      #pyqscore-promo .pyq-btn-play:hover { background: #fde047; transform: translateY(-2px); color: #0b2545; }
+      #pyqscore-promo .pyq-btn-web { display: inline-flex; align-items: center; gap: 0.55rem; background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.45); font-weight: 700; font-size: 0.96rem; padding: 0.9rem 1.55rem; border-radius: 999px; text-decoration: none; transition: background-color 0.2s ease, transform 0.2s ease; }
+      #pyqscore-promo .pyq-btn-web:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); color: #ffffff; }
+      @media (max-width: 900px) {
+        #pyqscore-promo .pyq-cards-3 { grid-template-columns: 1fr; }
+        #pyqscore-promo .pyq-promo-shell { padding: 1.65rem 1.25rem; }
+      }
+    </style>
     <div class="container">
-      <div class="pyq-promo-inner">
-        <div class="pyq-promo-badge">
-          <i class="fa-solid fa-mobile-screen-button"></i> Digital Practice Platform by Scholar Academy
+      <div class="pyq-promo-shell">
+        <div class="pyq-promo-top">
+          <div class="pyq-promo-pill">
+            <i class="fa-solid fa-mobile-screen-button"></i> Digital Practice Platform by Scholar Academy
+          </div>
+          <h2>Practice Free Mock Tests &amp; PYQs with PYQscore</h2>
+          <p class="pyq-promo-lead">
+            Boost your preparation for ADRE 3.0, APSC, Assam Police, SSC &amp; Banking with topic-wise mock tests, previous year question papers, and instant score analysis — built by Scholar Academy of Learning.
+          </p>
         </div>
-        <h2>Practice Free Mock Tests &amp; PYQs with PYQscore</h2>
-        <p class="pyq-promo-sub">
-          Boost your preparation for ADRE 3.0, APSC, Assam Police, SSC &amp; Banking with topic-wise mock tests, previous year question papers, and instant score analysis — built by Scholar Academy of Learning.
-        </p>
 
-        <div class="pyq-feature-grid">
-          <div class="pyq-feature-card">
-            <h3><i class="fa-solid fa-file-lines"></i> Previous Year Question Papers (PYQs)</h3>
+        <div class="pyq-cards-3">
+          <div class="pyq-card-item">
+            <div class="pyq-card-icon"><i class="fa-solid fa-file-lines"></i></div>
+            <h3>Previous Year Question Papers (PYQs)</h3>
             <p>Solve authentic <a href="https://pyqscore.in" target="_blank" rel="noopener">Assam Police PYQs</a>, ADRE Grade III &amp; IV papers, and APSC Prelims sets with clear explanations.</p>
           </div>
-          <div class="pyq-feature-card">
-            <h3><i class="fa-solid fa-stopwatch"></i> Full-Length &amp; Topic-Wise Mock Tests</h3>
+          <div class="pyq-card-item">
+            <div class="pyq-card-icon"><i class="fa-solid fa-stopwatch"></i></div>
+            <h3>Full-Length &amp; Topic-Wise Mock Tests</h3>
             <p>Attempt timed <a href="https://pyqscore.in" target="_blank" rel="noopener">ADRE Mock Test</a> series, Banking sectional speed drills, and SSC/RRB practice sets anytime.</p>
           </div>
-          <div class="pyq-feature-card">
-            <h3><i class="fa-solid fa-chart-line"></i> Instant Score &amp; Performance Tracking</h3>
+          <div class="pyq-card-item">
+            <div class="pyq-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3>Instant Score &amp; Performance Tracking</h3>
             <p>Review accuracy, time per question, and weak chapters immediately inside the <a href="https://play.google.com/store/apps/details?id=com.pyqscore.app" target="_blank" rel="noopener">PYQscore App</a>.</p>
           </div>
         </div>
 
-        <div class="pyq-promo-ctas">
-          <a href="https://play.google.com/store/apps/details?id=com.pyqscore.app" target="_blank" rel="noopener" class="btn btn-blue" style="background: #facc15; color: #0b2545; font-weight: 800; padding: 0.9rem 1.55rem; text-decoration: none;">
+        <div class="pyq-cta-group">
+          <a href="https://play.google.com/store/apps/details?id=com.pyqscore.app" target="_blank" rel="noopener" class="pyq-btn-play">
             <i class="fa-brands fa-google-play"></i> Download PYQscore App
           </a>
-          <a href="https://pyqscore.in" target="_blank" rel="noopener" class="btn btn-outline-video" style="background: rgba(255,255,255,0.12); color: #ffffff; border-color: rgba(255,255,255,0.4); padding: 0.9rem 1.45rem; text-decoration: none;">
+          <a href="https://pyqscore.in" target="_blank" rel="noopener" class="pyq-btn-web">
             <i class="fa-solid fa-globe"></i> Practice Online at pyqscore.in &rarr;
           </a>
         </div>
@@ -2474,6 +2501,6 @@
     // Static final values (1,000+, 400+, 12+, 2) remain intact for crawlers, AI bots, and no-JS users.
   </script>
   <!-- Web3Forms Integration -->
-  <script src="web3forms.js?v=3.0"></script>
+  <script src="web3forms.js?v=3.1"></script>
 </body>
 </html>
