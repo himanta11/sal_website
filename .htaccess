@@ -68,6 +68,7 @@
   RewriteRule ^best-competitive-exam-coaching-in-dibrugarh-and-tezpur(?:\.html)?/?$ /blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur [R=301,L]
   RewriteRule ^how-to-open-a-coaching-centre-in-assam-low-investment-guide(?:\.html)?/?$ /blog/how-to-open-a-coaching-centre-in-assam-low-investment-guide [R=301,L]
   RewriteRule ^best-education-business-ideas-for-graduates-in-india(?:\.html)?/?$ /blog/best-education-business-ideas-for-graduates-in-india [R=301,L]
+  RewriteRule ^how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh(?:\.html)?/?$ /blog/how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh [R=301,L]
   RewriteRule ^coaching-in-dibrugarh(?:\.html)?/?$ /dibrugarh-campus [R=301,L]
   RewriteRule ^coaching-in-tezpur(?:\.html)?/?$ /tezpur-campus [R=301,L]
 
@@ -98,6 +99,7 @@
   RewriteRule ^blog/best-competitive-exam-coaching-in-dibrugarh-and-tezpur$ best-competitive-exam-coaching-in-dibrugarh-and-tezpur.html [L,QSA]
   RewriteRule ^blog/how-to-open-a-coaching-centre-in-assam-low-investment-guide$ how-to-open-a-coaching-centre-in-assam-low-investment-guide.html [L,QSA]
   RewriteRule ^blog/best-education-business-ideas-for-graduates-in-india$ best-education-business-ideas-for-graduates-in-india.html [L,QSA]
+  RewriteRule ^blog/how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh$ how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh.html [L,QSA]
 
   # 6. Fallback extensionless HTML serving
   RewriteCond %{REQUEST_FILENAME}.html -f

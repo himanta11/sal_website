@@ -546,9 +546,23 @@
       "source": "/best-education-business-ideas-for-graduates-in-india.html",
       "destination": "/blog/best-education-business-ideas-for-graduates-in-india",
       "statusCode": 301
+    },
+    {
+      "source": "/how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh",
+      "destination": "/blog/how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh.html",
+      "destination": "/blog/how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh",
+      "statusCode": 301
     }
   ],
   "rewrites": [
+    {
+      "source": "/blog/how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh",
+      "destination": "/how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh.html"
+    },
     {
       "source": "/blog/best-education-business-ideas-for-graduates-in-india",
       "destination": "/best-education-business-ideas-for-graduates-in-india.html"
