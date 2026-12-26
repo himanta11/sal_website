@@ -168,6 +168,27 @@
       font-weight: 800;
     }
     .job-badge-active { background: #dcfce7; color: #166534; }
+    .job-badge-new {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+      animation: salNewPulse 1.8s infinite;
+    }
+    .job-new-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fef08a;
+      display: inline-block;
+    }
+    @keyframes salNewPulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); transform: scale(1.04); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) { .job-badge-new { animation: none; } }
     .job-badge-cat { background: rgba(250, 204, 21, 0.16); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4); }
     .job-main {
       background: #f1f5f9;
@@ -1236,6 +1257,7 @@
         <span style="color: #facc15; font-weight: 700;">UIIC Assistant 2027</span>
       </nav>
       <div class="job-hero-meta">
+        <span class="job-badge job-badge-new"><span class="job-new-dot"></span> NEW</span>
         <span class="job-badge job-badge-cat"><i class="fa-solid fa-landmark"></i> Central Govt / Insurance</span>
         <span class="job-badge job-badge-active"><i class="fa-solid fa-circle-check"></i> Applications Open</span>
         <span><i class="fa-regular fa-calendar"></i> Verified Dec 26, 2026</span>

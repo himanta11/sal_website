@@ -18,6 +18,7 @@
 window.SAL_NOTIFICATIONS = [
   {
     slug: "uiic-assistant-recruitment-2027",
+    isNew: true,
     detailUrl: "/notifications/uiic-assistant-recruitment-2027/",
     category: "central-job",
     categoryLabel: "Central Govt Jobs",

@@ -220,6 +220,53 @@
       transform: translateY(-2px);
     }
 
+    
+    .notif-card-new {
+      border-color: #93c5fd;
+      border-left: 4px solid #dc2626;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    .notif-new-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+      animation: salNewPulse 1.8s infinite;
+    }
+
+    .notif-new-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fef08a;
+      display: inline-block;
+      animation: salDotBlink 1s infinite alternate;
+    }
+
+    @keyframes salNewPulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); transform: scale(1.04); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); transform: scale(1); }
+    }
+
+    @keyframes salDotBlink {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .notif-new-badge, .notif-new-dot { animation: none; }
+    }
+
     .notif-badges {
       display: flex;
       flex-wrap: wrap;
@@ -1305,6 +1352,17 @@
       function getNoticeBySlug(slug) {
         const items = window.SAL_NOTIFICATIONS || [];
         return items.find((n) => n.slug === slug) || null;
+      }
+
+      function isNoticeNew(item, index) {
+        if (item.isNew === false) return false;
+        if (item.isNew === true) return true;
+        // Automatically mark the very top/latest update (within 7 days) as NEW
+        if (index === 0) return true;
+        const postedMs = Date.parse(item.isoDate || item.datePosted || "");
+        if (!postedMs) return false;
+        const diffDays = (Date.now() - postedMs) / (1000 * 60 * 60 * 24);
+        return diffDays >= -1 && diffDays <= 7 && item.detailUrl;
       }
 
       function statusClass(status) {
