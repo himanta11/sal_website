@@ -1928,39 +1928,39 @@ img {
 }
 
 /* ==========================================================================
-   11. FOOTER
+   11. FOOTER (Compact & Vertically Balanced)
    ========================================================================== */
 .site-footer {
   background: #003882;
   color: #e2e8f0;
-  padding: 4rem 0 2rem;
+  padding: 36px 0 22px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
-  gap: clamp(1.5rem, 3.2vw, 3.5rem);
-  margin-bottom: 3rem;
+  grid-template-columns: 1.5fr 1fr 1fr 1.15fr;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  margin-bottom: 22px;
 }
 
 .footer-logo-badge {
   display: inline-flex;
   align-items: center;
   background: #ffffff;
-  padding: 8px 18px;
-  border-radius: 12px;
-  margin-bottom: 1rem;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  padding: 6px 14px;
+  border-radius: 10px;
+  margin-bottom: 0.65rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
   transition: var(--transition);
 }
 
 .footer-logo-badge:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
 }
 
 .footer-logo-badge img {
-  height: 46px;
+  height: 40px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -1968,30 +1968,38 @@ img {
 
 .footer-brand h2 {
   color: #ffffff;
-  font-size: 1.3rem;
-  margin-bottom: 0.3rem;
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
 }
 
 .footer-brand p {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  margin-top: 0.8rem;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 0.45rem;
   color: #e2e8f0;
 }
 
 .footer-col h4 {
   color: #ffffff;
-  font-size: 1.05rem;
-  margin-bottom: 1.2rem;
+  font-size: 0.96rem;
+  margin-bottom: 0.65rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .footer-links li {
-  margin-bottom: 0.65rem;
+  margin-bottom: 0;
+  line-height: 1.38;
 }
 
 .footer-links a {
   color: #cbd5e1;
-  font-size: 0.875rem;
+  font-size: 13px;
+  line-height: 1.4;
   transition: var(--transition);
 }
 
@@ -2001,14 +2009,14 @@ img {
 }
 
 .footer-maps-section {
-  margin-bottom: 2.5rem;
+  margin-bottom: 20px;
 }
 
 .footer-maps-main-title {
   color: #ffffff;
-  font-size: 1.05rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  margin-bottom: 1rem;
+  margin-bottom: 0.65rem;
   display: flex;
   align-items: center;
 }
@@ -2016,31 +2024,31 @@ img {
 .footer-maps-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .footer-map-card {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-lg, 12px);
-  padding: 1rem;
+  padding: 0.65rem 0.75rem;
 }
 
 .footer-map-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .footer-map-title {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   color: #ffffff;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 600;
 }
 
@@ -2048,22 +2056,45 @@ img {
   color: #facc15;
 }
 
+.footer-map-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .footer-map-badge {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: #ffffff;
   background: rgba(255, 255, 255, 0.15);
-  padding: 0.2rem 0.6rem;
+  padding: 0.16rem 0.55rem;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.footer-map-open-link {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #facc15;
+  text-decoration: none;
+  padding: 0.16rem 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  background: rgba(250, 204, 21, 0.1);
+  transition: background-color 0.15s ease;
+}
+
+.footer-map-open-link:hover {
+  background: rgba(250, 204, 21, 0.24);
+  color: #ffffff;
 }
 
 .footer-map-frame {
   position: relative;
   width: 100%;
-  height: 200px;
+  height: 150px;
   border-radius: var(--radius-md, 8px);
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
 }
 
 .footer-map-frame iframe {
@@ -2076,18 +2107,18 @@ img {
 @media (max-width: 900px) {
   .footer-maps-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 0.85rem;
   }
   .footer-map-frame {
-    height: 180px;
+    height: 160px;
   }
 }
 
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.18);
-  padding-top: 1.5rem;
+  padding-top: 14px;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 12.5px;
   color: #cbd5e1;
 }
 
