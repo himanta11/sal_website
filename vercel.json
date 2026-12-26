@@ -578,13 +578,8 @@
       "statusCode": 301
     },
     {
-      "source": "/disclaimer",
-      "destination": "/terms-conditions/",
-      "statusCode": 301
-    },
-    {
-      "source": "/disclaimer/",
-      "destination": "/terms-conditions/",
+      "source": "/disclaimer.html",
+      "destination": "/disclaimer/",
       "statusCode": 301
     },
     {

@@ -73,7 +73,8 @@
   RewriteRule ^coaching-in-tezpur(?:\.html)?/?$ /tezpur-campus [R=301,L]
   RewriteRule ^notifications\.html$ /notifications/ [R=301,L]
   RewriteRule ^privacy-policy\.html$ /privacy-policy/ [R=301,L]
-  RewriteRule ^(?:terms|disclaimer)/?$ /terms-conditions/ [R=301,L]
+  RewriteRule ^disclaimer\.html$ /disclaimer/ [R=301,L]
+  RewriteRule ^terms/?$ /terms-conditions/ [R=301,L]
   RewriteRule ^ssc-coaching-in-tezpur\.html$ /ssc-coaching-in-tezpur/ [R=301,L]
 
   # 3. Universal Clean URL Standard (No .html, No Trailing Slash)
@@ -81,6 +82,7 @@
   RewriteRule ^ /%1 [R=301,L]
 
   RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !^/(banking-coaching-in-dibrugarh|banking-coaching-in-tezpur|assam-police-mock-test|terms-conditions|refund-policy|blog)/$ [NC]
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
   # 4. Do not rewrite real files or directories
@@ -94,6 +96,7 @@
   RewriteRule ^.+/(web3forms\.js.*)$ web3forms.js [L,NC]
 
   # 5. Clean Blog & Banking Campus Rewrites
+  RewriteRule ^blog/$ blog.html [L,QSA]
   RewriteRule ^banking-coaching-in-dibrugarh/$ banking-coaching-in-dibrugarh.html [L,QSA]
   RewriteRule ^banking-coaching-in-tezpur/$ banking-coaching-in-tezpur.html [L,QSA]
   RewriteRule ^assam-police-mock-test/$ assam-police-mock-test.html [L,QSA]
