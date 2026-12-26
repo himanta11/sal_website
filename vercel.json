@@ -586,6 +586,11 @@
       "source": "/disclaimer/",
       "destination": "/terms-conditions/",
       "statusCode": 301
+    },
+    {
+      "source": "/ssc-coaching-in-tezpur.html",
+      "destination": "/ssc-coaching-in-tezpur/",
+      "statusCode": 301
     }
   ],
   "rewrites": [
