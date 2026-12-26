@@ -556,6 +556,11 @@
       "source": "/how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh.html",
       "destination": "/blog/how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh",
       "statusCode": 301
+    },
+    {
+      "source": "/notifications.html",
+      "destination": "/notifications/",
+      "statusCode": 301
     }
   ],
   "rewrites": [

@@ -71,6 +71,7 @@
   RewriteRule ^how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh(?:\.html)?/?$ /blog/how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh [R=301,L]
   RewriteRule ^coaching-in-dibrugarh(?:\.html)?/?$ /dibrugarh-campus [R=301,L]
   RewriteRule ^coaching-in-tezpur(?:\.html)?/?$ /tezpur-campus [R=301,L]
+  RewriteRule ^notifications\.html$ /notifications/ [R=301,L]
 
   # 3. Universal Clean URL Standard (No .html, No Trailing Slash)
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
