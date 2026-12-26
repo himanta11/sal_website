@@ -194,7 +194,37 @@ function resolveCampusFromText(text) {
 /**
  * Initialize or update Global Floating WhatsApp Button (.whatsapp-fab)
  */
+function isWhatsAppSuppressedPage() {
+  if (document.body && document.body.hasAttribute("data-no-whatsapp")) return true;
+  const p = (window.location.pathname || "/").toLowerCase();
+  if (p.includes("/notifications") || p.includes("/blog")) return true;
+  const blogSlugs = [
+    "adre-preparation-strategy-2027",
+    "best-competitive-exam-coaching-in-dibrugarh-and-tezpur",
+    "how-to-open-a-coaching-centre-in-assam-low-investment-guide",
+    "best-education-business-ideas-for-graduates-in-india",
+    "how-to-prepare-for-ibps-sbi-banking-exams-in-dibrugarh",
+    "top-100-assam-gk-questions-for-adre-apsc-police-exams",
+    "best-mock-test-pyq-app-adre-3-assam-competitive-exams-pyqscore",
+    "adre-grade-3-question-paper-pdf-download-free-answer-key",
+    "how-to-prepare-for-banking-ssc-adre-apsc-in-dibrugarh",
+    "why-scholar-academy-of-learning-is-the-top-choice-in-dibrugarh-and-tezpur",
+    "90-day-master-study-plan-crack-adre-grade-3",
+    "how-to-prepare-for-adre-exam-2027",
+    "adre-vs-banking-exam-syllabus-comparison-preparation-strategy",
+    "best-apsc-coaching-in-dibrugarh-and-tezpur-cce-strategy",
+    "best-assam-police-exam-coaching-in-dibrugarh-and-tezpur",
+    "best-coaching-institute-dibrugarh-tezpur",
+    "best-tet-and-ctet-coaching-in-dibrugarh"
+  ];
+  return blogSlugs.some(s => p.includes(s));
+}
+
 function initGlobalWhatsAppButton() {
+  if (isWhatsAppSuppressedPage()) {
+    document.querySelectorAll(".whatsapp-fab").forEach(el => el.remove());
+    return;
+  }
   const ctx = getSalPageContext();
   const waUrl = buildWhatsAppUrl(ctx.whatsappMessage);
   let fab = document.querySelector(".whatsapp-fab");
