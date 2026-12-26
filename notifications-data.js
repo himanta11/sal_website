@@ -320,5 +320,63 @@ window.SAL_NOTIFICATIONS = [
       "Log in using your Registration Number and Date of Birth / Password.",
       "Download your hall ticket, result PDF, or official syllabus and verify all printed particulars."
     ]
+  },
+  {
+    slug: "assam-india-private-jobs-walk-in-interviews-tracker",
+    category: "private-job",
+    categoryLabel: "Private Jobs & Walk-ins",
+    status: "Active",
+    datePosted: "Dec 26, 2026",
+    isoDate: "2026-12-26",
+    title: "Assam & All-India Private Sector Jobs, Banking Sales, IT & Walk-in Interviews Tracker (2026–27)",
+    organization: "Private Sector Employers, Banks, Hospitals & Institutions (Assam & Pan-India)",
+    postOrCourse: "Office Executive, Accounts/Tally, Teaching, IT, Customer Support & Walk-in Drives",
+    qualification: "Class 12 / Diploma / PGDCA / DCA / Graduate / Post-Graduate",
+    startDate: "Ongoing",
+    lastDate: "Check Official Notice",
+    applicationMode: "Online / Walk-in Interview (Employer Official Portal)",
+    officialUrl: "https://www.ncs.gov.in/",
+    examCourseLink: "/computer-institute-dibrugarh",
+    examLabel: "Job-Ready Computer & Skill Courses",
+    excerpt: "Curated tracker for verified private sector vacancies, walk-in interviews in Dibrugarh, Guwahati, Tezpur & across India, and National Career Service (NCS) job fairs.",
+    highlights: [
+      "Covers verified private sector openings across banking, accounting (Tally Prime/GST), office administration, hospitality, healthcare, and education.",
+      "Includes National Career Service (NCS) job fair alerts and local Assam campus/walk-in interview notices.",
+      "Candidates are advised never to pay unauthorized placement fees and always verify employer credentials."
+    ],
+    howToApply: [
+      "Check the official employer career page or the National Career Service portal (ncs.gov.in).",
+      "Prepare an updated resume, educational certificates, and valid photo ID before applying or attending walk-in interviews.",
+      "Verify interview venue, timing, and job role directly with the official recruiter notice."
+    ]
+  },
+  {
+    slug: "nsp-ishan-uday-assam-scholarships-internships-tracker",
+    category: "scholarship",
+    categoryLabel: "Scholarships & Internships",
+    status: "Active",
+    datePosted: "Dec 26, 2026",
+    isoDate: "2026-12-26",
+    title: "National Scholarship Portal (NSP), Ishan Uday NER Scholarship & Student Internships Tracker (2026–27)",
+    organization: "Ministry of Education / UGC / Govt. of Assam / AICTE",
+    postOrCourse: "Ishan Uday (NER), Pre-Matric, Post-Matric, Merit-cum-Means & Govt Internships",
+    qualification: "School, Undergraduate (UG), Postgraduate (PG) & Diploma Students",
+    startDate: "Check Official Notice",
+    lastDate: "Check Official Notice",
+    applicationMode: "Online (scholarships.gov.in / AICTE Internship Portal)",
+    officialUrl: "https://scholarships.gov.in/",
+    examCourseLink: "/courses",
+    examLabel: "Academic & Competitive Exam Prep",
+    excerpt: "Track active central and Assam state scholarships including UGC Ishan Uday for Northeast students, NSP renewals, and verified student internship opportunities.",
+    highlights: [
+      "Covers UGC Ishan Uday Special Scholarship Scheme for North Eastern Region (NER) undergraduate students.",
+      "Includes NSP Central & State Pre-Matric/Post-Matric scholarship timelines and biometric/OTR verification reminders.",
+      "Always verify income ceilings, Aadhaar seeding, and institute verification deadlines on scholarships.gov.in."
+    ],
+    howToApply: [
+      "Visit the official National Scholarship Portal (scholarships.gov.in) and complete One-Time Registration (OTR).",
+      "Select the eligible central or Assam state scholarship scheme and fill academic and bank details carefully.",
+      "Upload required domicile, income, and bonafide certificates and track institute verification status online."
+    ]
   }
 ];
