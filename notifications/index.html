@@ -1390,6 +1390,8 @@
 
         const parts = [];
         filtered.forEach((item, index) => {
+          const noticeHref = item.detailUrl ? escapeHtml(item.detailUrl) : `/notifications/?notice=${encodeURIComponent(item.slug)}`;
+          const slugAttr = item.detailUrl ? "" : ` data-notice-slug="${escapeHtml(item.slug)}"`;
           parts.push(`
             <article class="notif-card">
               <div class="notif-badges">
@@ -1398,7 +1400,7 @@
                 <span class="notif-date"><i class="fa-regular fa-calendar"></i> Updated: ${escapeHtml(item.datePosted)}</span>
               </div>
               <h2>
-                <a href="/notifications/?notice=${encodeURIComponent(item.slug)}" data-notice-slug="${escapeHtml(item.slug)}">${escapeHtml(item.title)}</a>
+                <a href="${noticeHref}"${slugAttr}>${escapeHtml(item.title)}</a>
               </h2>
               <p class="notif-excerpt">${escapeHtml(item.excerpt)}</p>
               <div class="notif-meta-row">
@@ -1407,7 +1409,7 @@
                 <span><i class="fa-regular fa-clock" style="color: #b45309;"></i> <strong>Last Date:</strong> ${escapeHtml(item.lastDate)}</span>
               </div>
               <div class="notif-actions">
-                <a href="/notifications/?notice=${encodeURIComponent(item.slug)}" data-notice-slug="${escapeHtml(item.slug)}" class="btn btn-blue btn-sm" style="text-decoration: none;">
+                <a href="${noticeHref}"${slugAttr} class="btn btn-blue btn-sm" style="text-decoration: none;">
                   View Full Notice &rarr;
                 </a>
                 <a href="${escapeHtml(item.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-video btn-sm" style="color: #0b2545; border-color: #cbd5e1; text-decoration: none;">

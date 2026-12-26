@@ -17,6 +17,37 @@
 
 window.SAL_NOTIFICATIONS = [
   {
+    slug: "uiic-assistant-recruitment-2027",
+    detailUrl: "/notifications/uiic-assistant-recruitment-2027/",
+    category: "central-job",
+    categoryLabel: "Central Govt Jobs",
+    status: "Active",
+    datePosted: "Dec 26, 2026",
+    isoDate: "2026-12-26",
+    title: "UIIC Assistant Recruitment 2027 – 400 Posts (12 in Assam), Apply Online",
+    organization: "United India Insurance Company Limited (UIIC)",
+    postOrCourse: "Assistant (400 Posts All India | 12 Posts in Assam)",
+    qualification: "Graduate in any discipline (as on 30 Nov 2026) | Age: 21–30 Years",
+    startDate: "26 December 2026",
+    lastDate: "14 January 2027",
+    applicationMode: "Online (IBPS / UIIC Registration Portal)",
+    officialUrl: "https://ibpsreg.ibps.in/uiiclajul26/",
+    examCourseLink: "/banking-coaching-in-dibrugarh/",
+    examLabel: "Banking & Insurance (UIIC / IBPS / SBI)",
+    excerpt: "United India Insurance Company Limited (UIIC) invites online applications for 400 Assistant vacancies across India (including 12 posts in Assam with Assamese language proficiency). Prelims tentative date: 20 Feb 2027.",
+    highlights: [
+      "Advertisement No. HO:HRM:REC:ASST:1:2026 for 400 Assistant posts (12 posts in Assam).",
+      "Pay Scale: Rs. 36,290 – Rs. 1,00,865 | Qualification: Bachelor's Degree in any discipline on or before 30 Nov 2026.",
+      "Selection via Tier-I Prelims (100 Marks), Tier-II Mains (250 Marks — final merit), and Regional Language Test.",
+      "Application Fee: Rs. 1,000 + GST (Others) | Rs. 250 + GST (SC/ST/PwBD/UIIC Employee)."
+    ],
+    howToApply: [
+      "Open the official UIIC / IBPS application portal (ibpsreg.ibps.in/uiiclajul26/) and complete New Registration.",
+      "Log in, select your State/UT (e.g., Assam), enter personal & graduation details, and upload required documents.",
+      "Pay the application fee online on or before 14 January 2027 and print the confirmation e-receipt."
+    ]
+  },
+  {
     slug: "ssc-cgl-chsl-mts-gd-recruitment-tracker-india",
     category: "central-job",
     categoryLabel: "Central Govt Jobs",
