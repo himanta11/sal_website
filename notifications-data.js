@@ -17,6 +17,36 @@
 
 window.SAL_NOTIFICATIONS = [
   {
+    slug: "apsc-cce-2025-interview-admit-card-schedule",
+    isNew: true,
+    detailUrl: "/notifications/apsc-cce-2025-interview-admit-card-schedule/",
+    category: "update",
+    categoryLabel: "Admit Cards & Exam Schedule",
+    status: "Active",
+    datePosted: "Dec 26, 2026",
+    isoDate: "2026-12-26",
+    title: "APSC CCE 2025 Interview / Personality Test Schedule & Call Letter Date Released",
+    organization: "Assam Public Service Commission (APSC)",
+    postOrCourse: "Combined Competitive Examination (CCE), 2025 — ACS Jr. Grade & Allied Services",
+    qualification: "Qualified APSC CCE (Mains) 2025 Candidates",
+    startDate: "Call Letter: 12 January 2027",
+    lastDate: "Interview: 21 – 30 January 2027",
+    applicationMode: "Online Call Letter Download (apsc.nic.in)",
+    officialUrl: "https://www.apsc.nic.in",
+    examCourseLink: "/notifications/apsc-cce-2025-interview-admit-card-schedule/",
+    examLabel: "APSC CCE 2025",
+    excerpt: "APSC has released the CCE 2025 Interview / Personality Test (21–30 Jan 2027) and Document Verification (20–29 Jan 2027) programme at Khanapara, Guwahati. Call letters upload on 12 Jan 2027 at apsc.nic.in.",
+    highlights: [
+      "Notification No.3PSC/E-10/2026-2027 (Vol.-II) dated 24 December 2026.",
+      "Interview Dates: 21, 22, 28, 29 & 30 January 2027 | Document Verification one day prior at 11:00 AM positively.",
+      "Call letters upload on 12 January 2027 at apsc.nic.in (no postal call letters). Helpline: 0361-2363117."
+    ],
+    howToApply: [
+      "Visit https://www.apsc.nic.in on or after 12 January 2027 to download your Interview Call Letter.",
+      "Carry all original documents and one set of self-attested photocopies on your Document Verification date."
+    ]
+  },
+  {
     slug: "uiic-assistant-recruitment-2027",
     isNew: true,
     detailUrl: "/notifications/uiic-assistant-recruitment-2027/",
