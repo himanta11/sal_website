@@ -561,6 +561,31 @@
       "source": "/notifications.html",
       "destination": "/notifications/",
       "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms-conditions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms-conditions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/terms-conditions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/disclaimer/",
+      "destination": "/terms-conditions/",
+      "statusCode": 301
     }
   ],
   "rewrites": [

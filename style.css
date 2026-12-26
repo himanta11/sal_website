@@ -2757,6 +2757,30 @@ img {
   border-radius: 8px;
 }
 
+/* Safe Non-Intrusive AdSense Editorial Placeholder Containers (/notifications/ & /blog/ only) */
+.adsense-safe-slot {
+  margin: 1.75rem 0;
+  padding: 1.15rem 1rem;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  text-align: center;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.adsense-slot-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
 .toast-popup {
   position: fixed;
   bottom: 25px;
