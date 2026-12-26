@@ -267,6 +267,183 @@
       .notif-new-badge, .notif-new-dot { animation: none; }
     }
 
+
+    /* Breaking Latest Update Ticker Bar */
+    .notif-ticker-bar {
+      background: #0b1f44;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.65rem 0;
+      color: #ffffff;
+    }
+
+    .notif-ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .notif-ticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+      animation: salNewPulse 1.8s infinite;
+    }
+
+    .notif-ticker-link {
+      color: #fef08a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .notif-ticker-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 2-Column Modern Portal Layout */
+    .notif-portal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .notif-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: sticky;
+      top: 90px;
+    }
+
+    .notif-side-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .notif-side-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0b2545;
+      margin: 0 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1.5px solid #eff6ff;
+    }
+
+    .notif-deadline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .notif-deadline-item {
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .notif-deadline-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .notif-deadline-item a {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0b2545;
+      text-decoration: none;
+      line-height: 1.4;
+      margin-bottom: 0.25rem;
+    }
+
+    .notif-deadline-item a:hover {
+      color: #003882;
+      text-decoration: underline;
+    }
+
+    .notif-deadline-meta {
+      font-size: 0.76rem;
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    .notif-side-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .notif-side-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #0b2545;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .notif-side-links a:hover {
+      border-color: #93c5fd;
+      background: #eff6ff;
+      color: #003882;
+    }
+
+    .adsense-sidebar-slot {
+      min-height: 250px;
+      margin: 0;
+    }
+
+    .notif-tab-count {
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+      font-size: 0.74rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.2rem;
+    }
+
+    .notif-tab.active .notif-tab-count {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    @media (max-width: 980px) {
+      .notif-portal-grid {
+        grid-template-columns: 1fr;
+      }
+      .notif-sidebar {
+        position: static;
+      }
+    }
+
     .notif-badges {
       display: flex;
       flex-wrap: wrap;
@@ -1280,8 +1457,10 @@
 
   <!-- MAIN NOTIFICATIONS HUB -->
   <main class="notif-main">
-    <div class="container" style="max-width: 1040px;">
+    <div class="container" style="max-width: 1200px;">
 
+      <div class="notif-portal-grid">
+      <div>
       <!-- LIST VIEW CONTAINER -->
       <div id="notifListView">
         <!-- Search & Category Filter Bar -->
@@ -1329,6 +1508,40 @@
 
       <!-- INDIVIDUAL NOTICE DETAIL VIEW CONTAINER -->
       <div id="notifDetailView" style="display: none;"></div>
+
+      </div><!-- end main left column -->
+
+      <!-- RIGHT STICKY SIDEBAR (Student Deadlines + Safe AdSense Display + Prep Shortcuts) -->
+      <aside class="notif-sidebar" aria-label="Quick Deadlines and Study Resources">
+        <div class="notif-side-card">
+          <h3 class="notif-side-title"><i class="fa-solid fa-fire" style="color: #dc2626;"></i> Latest &amp; Closing Soon</h3>
+          <ul id="notifSidebarLatest" class="notif-deadline-list">
+            <li class="notif-deadline-item">
+              <a href="/notifications/uiic-assistant-recruitment-2027/">UIIC Assistant Recruitment 2027 – 400 Posts (12 in Assam)</a>
+              <div class="notif-deadline-meta"><i class="fa-regular fa-clock"></i> Last Date: 14 January 2027</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- AdSense Slot: Sidebar Display (Safe editorial zone, strictly away from buttons) -->
+        <div class="adsense-safe-slot adsense-sidebar-slot" aria-label="Sidebar Advertisement Space">
+          <!-- AdSense Slot: Sidebar Display 300x250 (Paste approved responsive <ins class="adsbygoogle"> unit here) -->
+          <span class="adsense-slot-label">Advertisement</span>
+        </div>
+
+        <div class="notif-side-card">
+          <h3 class="notif-side-title"><i class="fa-solid fa-graduation-cap" style="color: #003882;"></i> Exam Prep &amp; Free Mocks</h3>
+          <ul class="notif-side-links">
+            <li><a href="https://pyqscore.in/" target="_blank" rel="noopener"><span>Free Mock Tests (PYQscore)</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
+            <li><a href="/banking-coaching-in-dibrugarh/"><span>Banking Coaching (Dibrugarh)</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="/banking-coaching-in-tezpur/"><span>Banking Coaching (Tezpur)</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="/blog/adre-preparation-strategy-2027"><span>ADRE 3.0 Syllabus 2027</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="/assam-police-mock-test/"><span>Assam Police Mock Test</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="/computer-institute-dibrugarh"><span>PGDCA / DCA / Tally (Dibrugarh)</span><i class="fa-solid fa-arrow-right"></i></a></li>
+          </ul>
+        </div>
+      </aside>
+      </div><!-- end notif-portal-grid -->
 
       <!-- Editorial Credit & Non-Affiliation Disclaimer -->
       <div class="notif-disclaimer">
@@ -1592,7 +1805,35 @@
         }
       }
 
+      function populateSidebarAndCounts() {
+        const items = window.SAL_NOTIFICATIONS || [];
+        // Update category tab counts
+        const counts = { all: items.length, 'central-job': 0, 'assam-job': 0, admission: 0, update: 0 };
+        items.forEach((it) => { if (counts[it.category] !== undefined) counts[it.category]++; });
+        document.querySelectorAll('.notif-tab').forEach((tab) => {
+          const cat = tab.getAttribute('data-cat');
+          if (cat && counts[cat] !== undefined && !tab.querySelector('.notif-tab-count')) {
+            const span = document.createElement('span');
+            span.className = 'notif-tab-count';
+            span.textContent = counts[cat];
+            tab.appendChild(span);
+          }
+        });
+        // Populate Latest & Closing Soon sidebar
+        const sideEl = document.getElementById('notifSidebarLatest');
+        if (sideEl && items.length) {
+          const topItems = items.slice(0, 5);
+          sideEl.innerHTML = topItems.map((it, idx) => {
+            const href = it.detailUrl ? escapeHtml(it.detailUrl) : '/notifications/?notice=' + encodeURIComponent(it.slug);
+            const slugAttr = it.detailUrl ? '' : ' data-notice-slug="' + escapeHtml(it.slug) + '"';
+            const badge = isNoticeNew(it, idx) ? '<span class="notif-new-badge" style="font-size:0.62rem;padding:0.12rem 0.45rem;margin-right:0.35rem;">NEW</span>' : '';
+            return '<li class="notif-deadline-item"><a href="' + href + '"' + slugAttr + '>' + badge + escapeHtml(it.title) + '</a><div class="notif-deadline-meta"><i class="fa-regular fa-clock"></i> Last Date: ' + escapeHtml(it.lastDate) + '</div></li>';
+          }).join('');
+        }
+      }
+
       function initNotificationsHub() {
+        populateSidebarAndCounts();
         renderList();
 
         const searchEl = document.getElementById("notifSearchInput");
@@ -1909,7 +2150,7 @@
     });
   </script>
   <!-- Web3Forms Integration -->
-  <script src="../notifications-data.js?v=1.1"></script>
+  <script src="../notifications-data.js?v=20261226-3"></script>
   <script src="../web3forms.js?v=3.1"></script>
 </body>
 
